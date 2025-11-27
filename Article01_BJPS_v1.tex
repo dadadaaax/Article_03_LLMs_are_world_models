@@ -1,0 +1,1056 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath}
+\usepackage{times} % Times New Roman for pdfLaTeX
+\usepackage{tikz}
+\usepackage{setspace}
+\linespread{1} 
+\usetikzlibrary{shapes.geometric, arrows, positioning, arrows.meta}
+% \usepackage{neuralnetwork}
+\usepackage[table]{xcolor}
+\usepackage{fontawesome}
+
+\usepackage{enumitem}
+\setlist[enumerate]{label=(\arabic*)}
+
+\usepackage[utf8]{inputenc}
+\usepackage{array}
+\usepackage{geometry}
+\geometry{margin=2.7cm}
+\usepackage{booktabs}
+\usepackage{longtable}
+ 
+ 
+\usepackage{graphicx}
+\usepackage{float}
+\usetikzlibrary{decorations.pathreplacing, positioning}
+\usetikzlibrary{calc}
+ 
+ 
+\usepackage{caption} % Required for \captionof
+\usepackage[T1]{fontenc} % Support for \k command
+\usepackage[
+ backend=biber, % Ensure biber is installed and used as the backend
+ style=apa, % APA citation style
+ sorting=ynt % Sort bibliography by year, name, title
+]{biblatex}
+
+\addbibresource{biblioteka_15_11_2025.bib} % Ensure the file 'biblioteka.bib' exists in the same directory and contains valid entries
+
+\usepackage{calc} % for \widthof (if not already)
+
+\setlength{\parskip}{0.3em} % Adjust the value as needed
+
+
+\begin{document}
+
+\title{Bridging the Gap between Shannon Information and Semantic Information (with Pipelines)}
+\author{%
+ Omitted \\
+}
+
+\date{}
+
+\maketitle
+
+\begin{abstract}
+The received view of a gap between Shannon information and semantic information dissolves if we read information theory as a theory of collections and pipelines. In this article I ask about the ontological commitments of Shannon information theory to show that on Carcassi’s variability interpretation, where   entropy measures variability in collections, semantic properties belong to information‑processing pipelines, not to information \emph{kinds}. I model cognitive information pipelines by task function, order preservation, grounding, internal and external random variables carried by their vehicles, and topology. I discuss the classic reasons to accept the "gap view" and reformulate them mechanistically so a "bifurcated" ontology of information is not required anymore. My conclusion favors parsimony and unification: we can investigate pipeline architectures and rate–distortion trade‑offs to explain representation, systematicity, misrepresentation, and compositionality without multiplying kinds of information in cognitive science.
+\end{abstract}
+
+\noindent \textbf{\textcolor{red}{Keywords:}} \textcolor{red}{kinds of information; Shannon information; semantic information; information theory metaphysics; information pipelines; algorithmic complexity; cognitive science; representation; compositionality}
+
+\section{Introduction}
+\label{sec:intro}
+There is a long‑debated, deeply entrenched gap in attempts to naturalize semantics and mental content: a perceived gap between so‑called semantic information and Shannon information (\cite{godfrey-smith_biological_2016,piccinini_information_2011}).
+The "gap view" has influenced cognitive science since early applications of information theory to neuroscience (\cite{mackay_limiting_1952}) and influenced epistemology since Dretske (\cite{dretske_knowledge_1981}).
+
+
+The central question is: How can we bridge the gap between Shannon information and semantic information—assuming such a gap exists—or, if it does not, how can we explain the persistent illusion of a gap? My main claim is that the kinds or notions  of information discussed in the literature—such as Shannon information and semantic information, but also strongly semantic information, natural information, non-natural information, biological information, neural information, non-semantic information, etc.—are not  kinds of information but rather (1) shorthands for describing the properties of the information-processing pipelines or (2) ways of measuring collections (as in Shannon or Fisher information) (\cite{sep-information}).  In particular, I dispute the received view that posits three distinct notions of information:
+\begin{quote}
+(...) three notions of information: Shannon information (information according to Shannon’s communication theory), natural information (truth‑entailing semantic information), and nonnatural information (non‑truth‑entailing semantic information). (\cite{piccinini_information_2011})
+\end{quote}
+ 
+
+
+
+ 
+
+\textcolor{red}{- Outline of the structure of the paper (a roadmap).}
+
+
+
+I begin by observing that nomenclature in cognitive science and philosophy proliferates many kinds of information  and this abundance pushes philosophers even to propose a taxonomy for them (\cite{fresco_functional_2018}). This approach tends to violate parsimony and suggests building a separate theory for each alleged kind, risking theorethical fragmentation of the field or counteract some other theoretical virtues.
+
+I then present some chosen examples of theoretical problems that have motivated philosophers to posit information types not reducible to Shannon information.
+
+I ask what the ontological commitments of Shannon information theory are and answer this question assuming  Carcassi’s  ontologically and epistemologically neutral \emph{variability interpretation} of entropy. I conclude that Shannon’s theory is fundamentally a theory of collections and of their processing in pipelines having task functions thus predicating labels such as "semantic," "natural," or "non‑natural" to information per se is a misattribution; these properties belong to pipelines.Supported by this corollary, I present mechanistic reformulations of several problems mentioned above, showing that invoking different kinds of information can be replaced by specifying different pipeline architectures.
+
+
+
+\section{The received gap view}
+\label{sec:literature}
+
+
+
+
+
+
+\subsection{Kinds of Information as Found in Literature}
+In the literature, we encounter various kinds of information: Shannon Information measures the uncertainty (better: variability) of some distribution, often used in communication theory to quantify the amount of information transmitted (\cite{shannon_mathematical_1948}). Semantic Information refers to information that has meaning or "aboutness," often tied to truth conditions and used in contexts like language and representation (Many authors contributed, though the term was probably introduced by Carnap and Bar-Hillel (unpublished)). Strongly Semantic Information represents a stricter form of semantic information that is truth-entailing and cannot misrepresent (\cite{floridi_outline_2004}). Natural Information involves naturally grounded correlation (e.g., between smoke and fire) (\cite{grice_meaning_1957}), while Non-Natural Information is information that is intentionally created or conveyed, such as linguistic statements or symbols. Biological Information encompasses information encoded in biological systems, such as DNA sequences or neural signals. Neural Information describes information encoded in the activity of neurons, such as spike trains or patterns of neural firing. Functional Information is information that is tied to the function or purpose of a system, often used in engineering or systems biology. Non-Semantic Information represents information that does not carry meaning or intentionality, often used in purely physical or mechanical contexts. Finally, Fisher Information represents the amount of information that an observable random variable carries about an unknown parameter, commonly used in statistics and parameter estimation. 
+Importantly in the context of my arguments and related to above, there are many notions of \emph{causal} information that emphasize \emph{causal role }of information, with amongst them a special, for my argument: everyday notion: \emph{Jane Austen information}, such as used in the sentence "This information made Elizabeth smile, as she thought of poor Miss Bingley." by Jane Austen (Sloman XXX) and \emph{function of information} (\cite{mackay_information_1969})\footnote{ According to MacKay, meaning of the message can be defined as its function on an ensemble of possible states of the recipient's organizational system. This definition establishes meaning as a relationship, not a happening or an absolute property of the message itself.}. 
+
+
+\section{Theoretical background}
+
+The concept of information is famously ambiguous. It gained firm scientific footing after Hartley introduced a non‑psychological measure (\cite{hartley_transmission_1928}) and Shannon developed information theory (\cite{shannon_mathematical_1948}). Here I will try to clarify the role of information in cognitive science and philosophy by relying on Carcassi’s interpretation of Shannon entropy as a universal concept across sciences (\cite{carcassi_variability_2021}).
+
+
+Here I will present basics of Shannon information theory and his original basic pipeline entropy as a measure of variability of the collection (\cite{carcassi_variability_2021}), and I will present basics of semantic information.
+Then I will suggest Shannon model extensions—complex pipelines—an ontology of pipelines for cognitive science, machine learning, representation theory, and basal cognition.  Variational explications of entropy are a universal concept for all sciences because they capture the variability of the collection of objects, which is a fundamental aspect of any scientific inquiry. This view leads to ontologically and epistemologically neutral notion of information, which is preferred for cognitive science applications. 
+
+
+
+ I adopt the New Mechanists framework (\cite{machamer_thinking_2000,craver_explaining_2007}) as a theoretical framework for my argument and propose to establish a “pipelines ontology” for cognitive science integration with Shannon information theory. I draw on Carcassi’s interpretation of entropy as a universal concept for all sciences (\cite{carcassi_variability_2021}). For the explication of intuitions concerning full, compositional semantic representational systems I draw on Tarski’s semantic theory of truth (\cite{tarski_semantic_1944}).
+ Throughout the paper I rely on Cover and Thomas (\cite{cover_elements_2006}) and Shannon (\cite{shannon_mathematical_1948}) for the basics of Shannon information theory. I also use Kolmogorov's algorithmic complexity theory of object complexity in my argument, which is considered a part of information theory.
+
+
+
+
+
+
+
+\subsection{Shannon information theory and variability-interpretation }
+
+
+The Shannon entropy (a measure of information) of random variable $X$ is defined as:
+$$
+\LARGE
+H(X) := -\sum_{x \in \mathcal{X}} p(x) \log_2 p(x)
+$$
+
+where: $H(X)$ is the entropy of the random variable $X$.
+ $\mathcal{X}$ is the set of all possible values of $X$, $x$ is a specific value of $X$, $p(x)$ is the probability of $X$ taking the value $x$.
+
+
+
+
+In (\cite{carcassi_variability_2021}) \emph{variability-interpretation} (as I will refer to it from now on) entropy $H(X)$ is the \emph{amount of variability in the collection} $X$: it is an abstract, statistical property of the collection. 
+\begin{quote}
+"Shannon entropy measures the variability of the elements within a given distribution, giving it a
+crisp intuitive meaning that is general and appli-
+cable to all branches of science (...) it measures the variability by quantifying the num
+ber of yes/no questions one must ask to identify an
+element within the distribution, which corresponds
+to the number of bits needed to transmit or store
+that information" (\cite{carcassi_variability_2021}),
+\end{quote} 
+
+\begin{quote}
+
+"(...) the idea of variability of the elements within a distribution, how diverse the objects are from each other within the collection, can serve as such a general concept."
+(\cite{carcassi_variability_2021}),
+\end{quote} 
+
+
+There seem to be at least a few philosophically significant consequences of this interpretation. The variability-interpretation of Shannon theory (1) unifies the concept of entropy across different scientific domains (thermodynamics, information theory, statistics) (\cite{carcassi_variability_2021}) I aim to show below that this interpretation provides a clear \emph{ontological commitment } of information theory. Thus it prolongs original Hartley’s idea of a non-psychological measure of information (2)
+supports the mechanistic approach to information processing by mechanisms by clarifying that information theory is fundamentally a theory of variability in collections processed by mechanisms in pipelines, which sees information processing as causal process in the phisical collection 
+
+ Variability interpetation seems also to have several key advantages especially for cognitive science application. It avoids psychological or epistemic interpretations of entropy (\emph{uncertainty, lack of knowledge, knowledge}) surprise are clearly psychological. Not only that: other notions such as \emph{message} or even \emph{code} and \emph{encoding} were always problematic for foundations of cognitive science applications, because whole dictionary related to “communication” as content-transferring or meaning-preserving is, admittedly, conceptually later than the variability interpretation, because it builds the variability of the “messages,” which brings avoidable philosophical problems such as “homunculus” and circularity charges issued in anti-encodingism: (\cite{bickhard_interactivist_2009,brette_coding_2018}). Famously, Shannon himself warned against naive applications of information theory to the problems in psychology \footnote{"If, for example, the human being acts in some situations like an ideal decoder, this is an experimental and not a mathematical fact, and as such must be tested under a wide variety of experimental situations" (\cite{shannon_bandwagon_1993})}.
+This interpretation is also a theoretical basis for neurocognitive research, as neural spike trains are often modeled as (ordered) collections and yield many fundamental hypotheses concerning information processing, such as the temporal coding or rate-coding hypotheses (dating back at least to \cite{adrian_impulses_1926}).
+
+
+
+
+
+Information theory was from the very beginning supposed to have big potential for applications even outside the domain of Shannon interest. In neuroscience it was used as early as in MacKay Barlow's XXX
+
+In cognitive science after Dretske, the applications of Shannon’s information theory are not only still relevant (\cite{mann_relevance_2023}) but also useful in the naturalistic project of explaining mental content (representations) - not only detectors or indicators (\cite{martinez_representations_2019}). The critics usually point to insufficient set of information theory tools to dismiss its potential in cognitive science applications, (e.g. pace Dretske they take mutual information for the only useful tool available in information theory to claim in result that "correlational information" is not suitable to explain representations. 
+
+One historical reason for this is that the notions of semantic information and representation are closely related in the literature since at least the introduction of the Language of Thought hypothesis (\cite{fodor_language_1975}) Mental representation (or its vehicle) is the physical or structural object in the mind (or brain) that carries structural meaning and so it has semantic properties. Semantic information is the meaning, content, or “aboutness” that the mental representation conveys and is seen traditionally to allow the representation to be evaluated as true, false, accurate, or inaccurate.
+
+
+
+
+
+
+
+\subsection{Semantic information}
+What does "semantic" in "semantic information" means, very roughly? Semanticity is a property of representation systems (words, images, maps) that are \emph{about} something, that have "aboutness" or "intentionality" (in the sense of Brentano) in a distinguished, \textbf{systematic} way, or stronger, \textbf{compositional} way (after Frege). (\cite{tarski_semantic_1944}) defined truth in language as a representational, compositional system using: terms (simple representations) that refer to the domain objects, logic constants (e.g., "or," "not," and quantifiers) that produce complex terms from simple ones, recursive rules for constructing properly built compound formulas and sentences.
+Representational systems understood this way ensure that the compound representations' values are functions of simple representations' values. That property is compositionality and extends beyond language. 
+
+
+(\cite{bar-hillel_semantic_1953}) developed the first detailed theory of “semantic information” in above meaning for all well-formed sentences in the sense by Tarski for formal languages. They formalized a measure of the information content of statements in logical terms and defined the amount of semantic information in a statement as inversely proportional to the statement’s probability of being true. In other words, the less probable ( more surprising) a sentence is, the more semantic information it carries. This approach – often called the Bar-Hillel/Carnap theory – treated semantic information as a logical quantity (based on quanitication of how many possible worlds a statement excludes) and became a foundation for later invastigations in philosophy of information developed further by e.g. (\cite{hintikka_information_1970}) and (\cite{floridi_outline_2004})
+
+Theory of meaning seemed at that time (\cite{davidson_truth_1967}, \cite{montague_universal_1970}) to be an extension of Tarski's semantic theory of truth to parts of natural language, though Tarski limited it to formal languages on the contrary, viewed meaning as more primitive property of terms than the satisfaction of formulas (\cite{wolenski_metamatematyka_1993}). To measure information \emph{carried by sentence} seemed then a natural step in extending application of Shannon measure.
+
+
+
+
+
+\section{Some issues motivating  the Gap View}
+
+
+In this section I highlight a selection of 4 problems that seems to support the the "gap view" in mind and brain science. Later, these issues will be reformulated mechanistically to demonstrate that the gap is a result of misattributing properties to information rather than to the pipelines that process it.
+
+
+\subsection{Levels of Organization / Leibniz's mill argument}
+
+ Rathkopf calls this state of affairs a bifurcation: "At a high level of neural organization, brain information is semantic, but down at the level of single neurons, semantic properties are irrelevant, and the only information to speak of is Shannon information." (\cite{rathkopf_what_2020})
+
+
+
+\subsection{Natural meaning vs non-natural meaning arguement}
+
+If we accept the view that meaning is semantic information within the realm of language being a natural behaviour, the substantive distinction can be traced to Gricean $meaning_n$ and $meaning_{nn}$ distinction (\cite{grice_meaning_1957}):
+\begin{itemize}
+ \item $meaning_n$ is natural meaning, e.g. "Those spots mean measles"(natural meaning/information)"
+ \item $meaning_nn$ is non-natural meaning, e.g. "Those three rings on the bell (of the bus) mean that the bus is full." (non-natural meaning/information) stop."
+\end{itemize}
+
+The very influential Grice distinction mirrors the informational distinction to natural and not-natural information, and in the effect the latter mirrors the correlational (Shannon) and semantic information, but showing these symmetries would go beyond the scope of this paper.
+
+I believe the duality is brought by the phenomena appears as dilemma (\cite{fresco_functional_2018}). Vervet alarm calls are instances of natural information on probabilitistic difference maker theory  (\cite{scarantino_information_2015}) because they raise the probability of a predator's presence. However, they also function as non-natural information because receivers respond to the call's functional reference, which can be independent of the signal's actual referent.
+
+
+Next argument, which  heavily relies on Gricean distinction, comes from Dennett (\cite{dennett_bacteria_2017})
+
+
+
+
+\subsection{Dennett's Trafalgar Square Argument}
+
+Dennett provides a toy model to illustrate the gap: 
+"Jacques shoots his uncle dead in Trafalgar Square and is apprehended on the spot by Sherlock. Tom reads about it in the Guardian, and Boris learns of it in Pravda.\textbf{ Jacques, Sherlock, Tom, and Boris have had remarkably different experiences, but they share one thing: semantic information that a Frenchman has committed a murder in Trafalgar Square.} (...) They share no encoding, but they do share semantic information."(\cite{dennett_bacteria_2017})
+\begin{quote}
+"Semantic information, the concept of information that we must start with, is remarkably independent of encodings, in the following sense: two or more observers can acquire the same semantic information from encounters that share no channel" (\cite{dennett_bacteria_2017}). 
+\end{quote}
+
+For sake of argument, we can find both kind of information in this model: Sherlock acquires natural information visually which is then in some mysterious way expressed by his brain as a report from the murder scene, and then report as a non-natural information gets translated preserving non-natural meaning across different formats to the rest of recipients (Tom and Boris).
+
+I will argue below that "seeing" these channels is an ambitious, open scientific project, and there are multiple channels in this case through which the same semantic information is conveyed despite the lack of a shared encoding.
+
+\subsection{"Averaging order" argument}
+
+There are two premises usually invoked in the "gap view" generating stance:
+(1) theory of information only deals with averages (expected values) of information
+(2) to grasp meaning we need structure, and structure is lost when we average information
+
+
+
+
+Two identical distributions have the same Shannon entropy even if their internal structures differ significantly.\footnote{ The order-responsive measure of the order of information is currently investigated by philosophers (\cite{mann_quantifying_2024})}
+\begin{center}
+ Ordered collection \includegraphics[width=0.25\textwidth]{images/entropia_1.png} Unordered collection \includegraphics[width=0.25\textwidth]{images/entropia_2.png}
+\end{center}
+The first receptive field may represent something  \emph{edible}: a tasty insect that some fish could eat - here collection forms a cluster. Second is rather only a scattered dirt. So the information in the first must differ from the information in second one.
+
+The argument is flawed in at least two respects.
+First, what is equal here, is only the measure (entropy). Cf. a glass of water can carry the same amount of water as a bottle. Shannon entropy captures the variability distribution but \textbf{does not capture the specific arrangement or structure of the data}.
+So the corollary is mistaken: it is not an argument for more than one kind of information, but rather for the need for a mechanism preserving order or internal structure.
+Shannon communication model as scaffolding for the most precious results of information theory is assuming FIFO order being preserved between input sequence and output sequence. As we know, FIFO is enough to encode numbers in binary by positional encoding and thus store structured data to further computation on Turing machine, and that is enough to process structured digital information freely.
+
+\footnote{It is perhaps advisable to imagine a channel that does not have FIFO characteristics and leaves the order to randomness. Losing order in the output would be hard to distinguish from adding noise, for sequences with the same distributions — an interesting case by itself.}
+
+ \begin{figure}[h!]
+ \centering
+ \includegraphics[width=0.7\linewidth]{images/Dilbert.png}
+ \caption{Image (an ordered collection) transmitted through noisy channel, probability of bit flip = $f$ \cite{mackay_information_2003}}
+ \end{figure}
+ \begin{tikzpicture}[remember picture, overlay] 
+ \node at (4cm, 2cm) {\textbf{\textcolor{red}{accuracy condition }}};
+ \node at (11cm, 2cm) {\textbf{\textcolor{red}{pipeline is grounded in accuracy condition}}};
+ \end{tikzpicture}
+
+
+Time and spatial encoding are longtime candidates for basic ways of preserving order in the first vehicles of visual biological pipelines.
+In retina this order may be preserved just by spatial encoding that is then encoded by time relations between spikes (e.g. \cite{barlow_possible_1961}, \cite{adrian_impulses_1926}).
+
+Another example: imagine you want to transfer a number (say, information about an intensity) through the channel without an order-preserving property. Take an example of an 8-bit number 00110101 (53 in decimal). If the pipeline does not preserve order, the received bits could be jumbled, e.g., 10100110, which corresponds to a completely different number (166 in decimal). Thus, without order preservation, the receiver cannot accurately reconstruct the original number sent. Again, lack of an order-preserving property of the pipeline in this case precludes its proper task function in a way equivalent in many cases to added noise.
+
+It is hard to overstate the importance of order preservation assumption in information theory for cognitive science applications. It enables processing structured data, which is crucial for semantic information processing.
+
+
+
+
+
+
+\section{Core Argument}
+\label{sec:core}
+
+
+
+
+
+
+
+Many times phrases such as "Shannon information" or "Fisher information" refer to measures of some properties of distribution — and these are, as I will argue below, the proper predications on information, merely honoring the author of the measure. In these cases, the terms do not refer to distinct \emph{kinds} of information but to ways or algorithms of measuring.
+
+The "Shannon information" is then meant to refer to kind of information that is\emph{ fully captured by Shannon information }theory - that is information measured by Shannon entropy and perhaps processed by Shannon communication model and its extensions (in which case it is often called "correlational" information, what makes for another species in the zoo of kinds of information). Such meaning - of "Shannon information (information according to Shan-
+non’s communication theory)" - as (\cite{piccinini_information_2011})I think the best way of showing what is information according to Shannon theory of information is to expose the ontological commitments of the theory, using the variability interpretation.
+
+
+
+I begin by following the analogy of information measurement and mass measurement of a collection in physics to establish the thesis that the ontological commitment of information theory is determined by what we measure with the given unit. In information theory we measure collections in bits (the unit of entropy), and so the ontological commitment of the theory is to collections. That is consistent with the observation that there is no established notion of "Shannon information" as an entity per se, but rather the Shannon measure of information.
+
+
+
+\subsection{Ontological commitments of information theory and their consequences}
+\label{sec:development}
+
+
+\emph{What exactly are the ontological commitments of information theory?} Perhaps the quick answer would be: messages, codes, signals, channels etc but that would only take into account the "communication theory" application of Shannon information theory. This absolutey basic and fundamental question begs for more attention before any furhter consideratons can be made.
+ 
+I will discuss the here the ontology of information theory to succintly list information theory ontological commitments: Collections (Carcassi) and pipelines (Shanon model as an example, Cover).
+
+
+
+\subsection{First commitment: Collections}
+
+
+
+Information theory as started by Shannon was founded on the break-through idea on non-psychological way of measuring information (\cite{hartley_transmission_1928}). 
+
+
+
+In variabiity interpretation, information is an abstract, operational property of collections.
+One can think of it in analogy to the mass (of the collection)
+Information is objectively measurable (Hartley). Basic way of measuring this property is by counting, and the metric (entropy) is given in bits by the equation involving probabilities or frequency. Carcassi proposes to think of entropy as a measure of variability of the collection (\cite{carcassi_variability_2021}).
+
+
+\emph{What} is measured in Shannon theory of information? As Carcassi points out, Shannon entropy is a measure of variability of the collection (\cite{carcassi_variability_2021}). So, the \emph{ontological commitment of the information theory are collections}. It is rather straightforward implication, but I provide an analogy here with mass measurement to make it more clear.
+
+Let $T$ be a theory, $X$ an entity or collection, and $Y$ a unit of measurement.
+
+\begin{align*}
+&\text{If in theory } T \text{ we measure } X \text{ using units } Y, \text{ then:} \\
+&\quad \text{(i) } T \text{ refers to } X; \\
+&\quad \text{(ii) } X \text{ is the ontological commitment of } T.
+\end{align*}
+In consequence:
+
+\begin{align*}
+&\text{If } T \text{ measures tables' } (X) \text{ property \emph{mass} with grams } (Y), \text{ then } T \text{ is a theory of tables.} \\
+&\text{If } T \text{ measures collections' } (X) \text{ property \emph{variability} by bits } (Y), \text{ then } T \text{ is a theory of collections.}
+\end{align*}
+
+
+\begin{align*}
+ &\text{Mass of } X := \text{measure of matter in } X \text{ (in grams)} \\
+ &\text{Entropy of } X := \text{measure of variability of } X \text{ (in bits)}
+\end{align*}
+
+\textbf{Importantly, collections can be of any kind in the sense that tthe theory of information does not distinguish any kind of collection} This assumption makes information theory ontologically neutral and applicable to all sciences and an interesting tool in the metaphysician's toolbox. It is also important because originally theory of information was presented as theory of communication by messages, which brought many misunderstandings to the projects of naturalization of semantics in cognitive science (which I omit here due to volume of the text).
+
+
+
+\subsection {Main argument }
+
+My argument is partly metamathematical as I leverage Carcassi interpretation of entropy and and partly new-mechanistic as I propose information processing pipelines as the right level of analysis for explaining cognitive properties by workings of parts of the system comprising these pipelines, which are modeled by means of information theory 
+
+I also think there is metaphysical-linguistic route to explore, which I only sketch on the side in objections \ref{sec:objections} which supoorts the main argument as a kind of corroboration.
+
+
+\begin{enumerate}
+\item Ontological commitment of (Shannon) information theory is to the \emph{collections} (Carcassi) and to the mechanisms that process them: information \emph{pipelines}. \label{premise:ontological}
+
+\item Information pipelines ("pipelines" from now on) - are mathematically modeled by graphs of functions of random variables. The functions can be deterministic or non-deterministic (such as noisy channels, blackboxes) \label{premise:mechanisms}
+
+
+\item So, information theory \emph{refers} to the collections and mechanisms that process them (Shannon) (from \ref{premise:ontological}). \label{premise:refers}
+
+\item Properties ascribed in the information theory are properties of the collections or mechanisms that process them (from \ref{premise:ontological}, \ref{premise:refers}). \label{premise:properties}
+
+\item These properties determine kinds of collections and kinds of pipelines (set theory) \label{premise:kinds}
+
+\item But kinds of collections are irrelevant in information pipelines — with the important exception of internal order (structure), which is either effectively random (incompressible) or imposed by a prior pipeline. \label{premise:order}
+
+
+\end{enumerate}
+
+Now, the following corollaries follow from the above premises:
+\begin{enumerate}
+\item (Corollary 1) The only relevant objects to which the discussed properties attach are the pipelines that process collections. \label{premise:conclusion1}
+\item (Corollary 2) Any information is a (possibly ordered) collection; its measure is entropy. \label{premise:conclusion2}
+\item (Corollary 3) There are no distinct metaphysical \emph{kinds} of information; predicates like "F‑information" are usually shorthand for properties of F‑pipelines. \label{premise:conclusion3}
+\item (Corollary 4) Information can participate in causal chains: collections are physical relata processed by pipeline vehicles and can be produced or modified upstream and causally influence downstream components. Thus saying "information made X happen" or "X produced that information" can name concrete causal relations among collections. \label{premise:conclusion4}
+\item (Corollary 5) Information received is \emph{accurate} to the extent measured by mutual information between source and receiver collections. In practice, directional causality in pipelines often yields asymmetric accuracy despite formal symmetry of mutual information. \label{premise:conclusion5}
+\item (Corollary 6) Information theory is well suited as a computational foundation for the New Mechanists framework: it supplies concepts for mechanisms, parts, interactions, and task functions and adds quantitative tools to mechanistic explanation toolbox. \label{premise:conclusion6}
+\end{enumerate}
+
+
+
+I will now further comment on steps (1)–(8).
+
+\ref{premise:order} The order, structure or real pattern of a collection is either absolutely random (incompressible in the Kolmogorov complexity sense) or imposed by a prior process (another pipeline). In this case, again, predicating the collection is inherited after predicating the previous pipeline.
+
+
+Consider, for example, the string of characters: "3.14159265359". Its internal order is not random; it is imposed by the process of computing and printing the digits of $\pi$. This process—whether performed by a human mind, a computer program, or another mechanism—can be modeled as a pipeline with the task function of computing the number $\pi$. The properties of the collection, in this case, are inherited from the properties of the pipeline that produced it. \footnote{The scalar measure of the complexity of a string (an ordered collection) is defined as the length of the shortest program (pipeline) that can produce it. Thus, the properties of the collection are inherited from the properties of the pipeline that produced it, if any. Kolmogorov complexity theory, as a proper part of information theory, further supports this observation and my main argument.}
+
+
+
+\textcolor{red}{- examples, thought experiments, or simplified models where useful.}
+
+
+It is therefore justified to translate sentences containing  such phrases as "semantic information," "neural information," "non‑natural information," "biological information," or "strongly semantic information" into the mechanistic framework of information‑processing pipelines. Such reformulations should produce at least coarse specifications of the pipeline architectures relevant to each of the four problem cases discussed above.
+
+
+
+
+
+\subsection{Second commitment: Pipelines}
+
+The second point is that information theory also commits to mechanisms: \emph{information‑processing pipelines}. 
+
+\begin{quote}
+"What do we mean when we say that A communicates with B? We mean that the physical acts of A have induced a desired physical state in B. This transfer of information is a physical process and therefore is subject to the uncontrollable ambient noise and imperfections of the physical signaling process itself. The communication is successful if the receiver B and the transmitter A agree on what was sent." (\cite{cover_elements_2006})
+\end{quote}
+
+ Information transfer (communication) in agent is a physical process and it is natural to explain it as mechanistic activity within the New Mechanists framework.
+
+As stressed by (\cite{martinez_representations_2019} XXX), the Shannon communication model is such a pipeline well suited  cognitive‑science explanations of genuine mental representaions as pipelines compressing perceptual data and producing output behaviours at the same time. 
+
+All pipelines are based on the relations between random variables (e.g.  $X, Y$) described by conditional probabilities, less than 1 in most cases. Pipeline as mechanisms are noisy.  There are myriads of pipelines possible and each can be modeled at the same time as a mechanism in the New Mechanistic framework (\cite{bechtel_mental_2008,craver_explaining_2007}) as a directed graph of components (vehicles) connected by causal channels. (The loops in the graph are possible but can be replaced time-ordered vertices in a more complex graph.) 
+
+
+In Shannon theory, the basic measure for mutual information $I(X; Y)$ between two random variables $X$ and $Y$ is defined as:
+\[
+I(X; Y) = \sum_{x \in \mathcal{X}} \sum_{y \in \mathcal{Y}} p(x, y) \log \frac{p(x, y)}{p(x)p(y)}
+\]
+where:
+\begin{itemize}
+ \item $p(x, y)$ is the joint probability distribution of $X$ and $Y$,
+ \item $p(x)$ and $p(y)$ are the marginal probability distributions of $X$ and $Y$, respectively.
+\end{itemize}
+
+Mutual information quantifies the amount of information that one random variable contains about another. It is symmetric and equals zero if and only if $X$ and $Y$ are independent.
+
+The metaphor of antisymmetric relation of \emph{carrying} information between two collections (random variables) is justified only if we know or at least posit the causal mechanism (a temporal process) that stands behind the conditional entropy of the channel. The physical aspect of this result also in one constraint that is helpful in real world applications of information theory: mutual information between sender and receiver is always directed (not so in the abstract setting, where $ I(X;Y) = I(Y;X) $ from symmetry of joint distribution) because of causality: the sender causally influences the receiver, not vice versa. This has a fundamental implication for applications of information theory in cognitive science, as it enables the grounding the cognitive pipeline in the accuracy conditions ($X$), not the vice versa. Causality makes possible antisymmetric relation of \emph{aboutness}, the core concept in any theory of intentionality
+
+\subsection{The vehicle, its input and output collections}
+
+
+
+Let me start from the vehicle, a building block of pipeline mechanism
+Vehicles are entities that have inputs and outputs and are able to store collections and process them in some way according to some deterministic function or probabilistic (joint) distribution. If we know only the ditribution, we call the vehicle a \emph{black box}.
+Vehicles are connected causally so they can share collections: the output collection of one vehicle is the input collection of another vehicle. The connection is called a \emph{causal channel} or simply a \emph{pipeline}. 
+
+\begin{figure}[h!]
+\centering
+\begin{tikzpicture}[node distance=2cm,->,>=Stealth,thick]
+ \node[opacity=0,rectangle,draw,minimum size=1cm] (source) {Source $S$};
+ \node[rectangle,draw,minimum size=1cm,right=of source] (v1) {$v_1$};
+ \tikzstyle{labelnode} = [inner sep=0pt]
+
+ \node[labelnode, left=8mm of v1, yshift=3mm] (xn) {$X^n$};
+ \node[labelnode, right=8mm of v1, yshift=3mm] (yn) {$Y^m$};
+
+ \node[opacity=0,rectangle,draw,minimum size=1cm,right=of v1] (v2) {$v_2$};
+ \node[opacity=0, rectangle,draw,minimum size=1cm,right=of v2] (v3) {$v_3$};
+ \draw (source) -- (v1);
+ \draw (v1) -- (v2);
+\end{tikzpicture}
+\caption{Basic pipeline element, a \emph{vehicle}: $X$ and $Y$ are collections, while $X^n$ and $Y^m$ are ordered collections of respective lengths $n$ and $m$, drawn or anyhow produced from $X$ and $Y$.}
+\end{figure}
+
+
+ The definition of pipeline mechanism is recursive: it is modeled by a connected directed graph, where vertices correspond to \emph{vehicles} (components, states, or subsystems), and directed edges correspond to \emph{causal channels} (pipelines). Vehicles may have parts (segments) on their own, which implement their internal mechanisms.
+
+In the base case of trivial mechanism $M = (v)$ consists of a single vehicle $v$, which may receive, produce or generate collections (signals). Generation is included here because a vehicle can also be a source of noise. It can be also prone to noise and always is in real systems: a Channel (if conceived as vehicle) in Shannon theory is usually noisy, so the output collection is only probabilistically related to the input collection. 
+
+Inductive step: If $M$ is a connected mechanism and $v$ is a new vehicle, then extending $M$ by connecting $v$ 
+with at least one causal channel (either $u \to v$ or $v \to u$ for some $u \in M$) yields a new connected mechanism. The new vehicle will also have distinct input and output segments to ensure proper signal flow.
+
+
+Each vehicle $v_i$ displays an \emph{activity}, described by its \emph{coding scheme} i.e., it transforms, transmits through its input segment and produces outputs through its output segment.
+
+ Each pipeline (edge) specifies a \emph{causal relation} between the output segment of one vehicle and the input segment of another.
+ Connectedness ensures the system is a single integrated mechanism rather than a 
+ collection of unrelated components.
+
+\begin{figure}[h!]
+ % Adding the red ellipse and arrow pointing to the Source
+ 
+\begin{tikzpicture}[node distance=2cm,->,>=Stealth,thick]
+ \node[rectangle,draw,minimum size=1cm] (source) {Source $S$};
+ \node[rectangle,draw,minimum size=1cm,right=of source] (v1) {$v_1$};
+ \node[rectangle,draw,minimum size=1cm,right=of v1] (v2) {$v_2$};
+ \node[rectangle,draw,minimum size=1cm,right=of v2] (v3) {$v_3$};
+ \draw (source) -- (v1);
+ \draw (v1) -- (v2);
+ \draw (v2) -- (v3);
+
+ \node[draw, ellipse, red, thick, minimum width=3cm, minimum height=1.5cm, align=center, left=of source] (process) {a process (mechanism) before};
+ \draw[->, red, thick] (process) -- (source);
+\end{tikzpicture}
+
+
+ \centering
+ \caption{This diagram shows a simple pipeline mechanism $v_1 \to v_2 \to v_3$ where the output of $v_1$ becomes input to $v_2$, and the output of $v_2$ becomes input to $v_3$.} Some process before has produced the input collection in the Source $S$ - we may or may not abstract from this in the explanations involving the pipeline mechanism.
+\end{figure}
+
+
+
+
+Pipeline mechanisms need not be linearly ordered, they can be organized in some other way (e.g. parallel, feedback loop, etc.) and most interestingly for cognitive science, nets.
+
+
+Note that \emph{black box} is a pipeline vehicle: it has inputs and outputs, and inside there are components that process the inputs to produce the outputs with some conditional probability - though we do not know how it internal mechanisms. In that sense Shannon noisy channel is a black box (and vice versa).
+
+Each component has a specific \emph{task function}, and the way these components are organized determines the overall function of the pipeline. There is no general recipe for how to organize components to achieve a specific task function of the whole pipeline. There is also no general theory of emergent task functions resulting from component's function.
+
+
+
+To sum up: the ontological commitment of the information theory is collections and information processing pipelines. The pipelines are mechanisms that process collections in specific ways to achieve specific task functions. As such, information theory fits perfercly as computational foundation for New Mechanists.
+
+Below I've gathered some examples of the pipelines that were studied extensively in cognitive science and basal cognition literature (see Table~\ref{tab:pipeline_topology}). It contains not an exhaustive list but rather a sample of interesting cases.
+
+
+
+Vehicles can be modelled mathematically as deterministic or non-deterministic functions $ f: X \to Y $ that "transform" input collection $X$ into output collection $Y$. \emph{Transforming} information as well as \emph{transferring} it or are rather useful metaphors here, because the output collection may be  prepared loosely based on the input collection. If the task function of the pipeline is the maximally reliable transfer, which the case in Shannon work then the similarity of (guessed) output collection to input collection is crucial for the pipeline task function and the metaphor of transfer works. Less so, when the task function is different, e.g. classification or compression tasks, but a  part of information theory,  Shannon Rate Distortion theory (\cite{shannon_coding_1959}) deals with these cases as well under the hood of "information transfer" too. 
+
+Pipelines can have other task functions than reliable transfer, but again, some other pipelines like classifiers can be seen as rate-ditortion pipelines.
+
+
+Below I suggest a template specification for pipelines, which, importantly, includes the task function that the pipeline is supposed to perform. For example, take task function of original Shannon model is \emph{reliable transmission of messages}. Its task function is the composed result of the task functions of its components. 
+Interestingly, there is no general theory of composing task functions; the resulting function may often be seen as emergent.
+
+Internally, their constitutive components (vehicles) also process collections, but these internal collections may differ between themselves in kind and structure from the input and output collections. 
+
+
+
+
+
+\begin{itemize}
+
+
+ \item Topology. Besides FIFO, one dimensional pipelines can be extended to two or more dimensions, allowing for more complex interactions between components and, e.g. compression properties or mass-steering properties in multidimensional pipelines
+ 
+
+
+ 
+\begin{table}[t]
+
+
+\centering
+
+\caption{Examples of complex pipelines and their properties}
+\label{tab:pipeline_topology}
+
+\resizebox{0.95\linewidth}{!}{%
+\begin{tabular}{p{0.23\linewidth} p{0.36\linewidth} p{0.36\linewidth}}
+\toprule
+Dimensionality & Scheme & Capacity / Output task function \\
+\midrule
+1D (parallel point-to-point pipelines) &
+\begin{tikzpicture}[baseline=-0.5ex,scale=0.9, every node/.style={transform shape}, >=Stealth, line width=0.6pt]
+ \tikzset{dot/.style={circle,fill,inner sep=1pt}}
+ \node[dot] (a1) at (0,0) {};
+ \node[dot] (b1) at (1.3,0) {};
+ \draw[->] (a1)--(b1);
+ \node[dot] (a2) at (0,-0.35) {};
+ \node[dot] (b2) at (1.3,-0.35) {};
+ \draw[->] (a2)--(b2);
+ \node[dot] (a3) at (0,-0.70) {};
+ \node[dot] (b3) at (1.3,-0.70) {};
+ \draw[->] (a3)--(b3);
+\end{tikzpicture}
+&
+Independent channels; mass transformation of signals, e.g. phototaxis mechanisms in sponge larvae (\cite{jekely_option_2015}) or algae (\cite{ueki_how_2010}).
+\\[4mm]
+1→K (fan-out) &
+\begin{tikzpicture}[baseline=-0.5ex,scale=0.9, every node/.style={transform shape}, >=Stealth, line width=0.6pt]
+ \tikzset{dot/.style={circle,fill,inner sep=1pt}}
+ \node[dot] (c0) at (0,0) {};
+ \node[dot] (c1) at (0.6,0) {};
+ \draw[->] (c0)--(c1);
+ \node[dot] (c2) at (1.4,0.35) {};
+ \node[dot] (c3) at (1.4,0) {};
+ \node[dot] (c4) at (1.4,-0.35) {};
+ \draw[->] (c1)--(c2);
+ \draw[->] (c1)--(c3);
+ \draw[->] (c1)--(c4);
+\end{tikzpicture}
+&
+Broadcast/mass‑steering (\cite{jekely_option_2015}); increases redundancy.
+\\[4mm]
+K→1 (fan-in) &
+\begin{tikzpicture}[baseline=-0.5ex,scale=0.9, every node/.style={transform shape}, >=Stealth, line width=0.6pt]
+ \tikzset{dot/.style={circle,fill,inner sep=1pt}}
+ \node[dot] (d1) at (0,0.35) {};
+ \node[dot] (d2) at (0,0) {};
+ \node[dot] (d3) at (0,-0.35) {};
+ \node[dot] (d4) at (0.9,0) {};
+ \node[dot] (d5) at (1.5,0) {};
+ \draw[->] (d1)--(d4);
+ \draw[->] (d2)--(d4);
+ \draw[->] (d3)--(d4);
+ \draw[->] (d4)--(d5);
+\end{tikzpicture}
+&
+enables lossy compression and (noisy) classification; threshold logic (\cite{mcculloch_logical_1943}).
+\\
+
+
+N-layers feedforward (n>1), k-node net &
+\begin{tikzpicture}[baseline=-0.5ex,scale=0.9, every node/.style={transform shape}, >=Stealth, line width=0.6pt]
+ \tikzset{dot/.style={circle,fill,inner sep=1pt}}
+ % layer 1 (4 nodes)
+ \node[dot] (l1n1) at (0,0.9) {};
+ \node[dot] (l1n2) at (0,0.3) {};
+ \node[dot] (l1n3) at (0,-0.3) {};
+ \node[dot] (l1n4) at (0,-0.9) {};
+ % layer 2 (3 nodes)
+ \node[dot] (l2n1) at (1.8,0.6) {};
+ \node[dot] (l2n2) at (1.8,0.0) {};
+ \node[dot] (l2n3) at (1.8,-0.6) {};
+ % connections (simple feedforward)
+ \foreach \a in {1,...,4}{
+ \foreach \b in {1,...,3}{
+ \draw[->,line width=0.5pt] (l1n\a) -- (l2n\b);
+ }
+ }
+ 
+\end{tikzpicture}
+&
+Enables feature extraction, misrepresentation (noisy classification), complex pattern recognition (deep learning pipeline) \\
+ \bottomrule
+\end{tabular}}
+
+
+\end{table}
+
+
+
+ \item Task Function, which defines the purpose of the pipeline relevant for a bigger structure that the pipeline is part of. We may not know the bigger structure but may know the task function of the pipeline in the general case. I borrow the task function notion from Shea (\cite{shea_representation_2018}) as  it subsumes the input-output, sender-consumer structure of vehicle and whole pipeline as well, without presuming its etiology.\footnote{An output F from a system S is a task function of S
+iff (a) F is a robust outcome function of S; and (b) F is a stabilized function of S or S has been intentionally designed to produce F.} 
+
+ 
+
+
+ \item Grounding, a collection that enters the pipeline from the Source. It may differ in kind and structure from the collections that are processed internally in the pipeline and from the collection that exits the pipeline in the Destination. The cognitive pipelines of organisms are grounded in natural collections, often natural kinds or spatiotemporal clusters of individuals, such as photon streams, sound waves, chemical gradients etc, both external and internal to organism.
+
+
+ \item List of random variables incoming and outgoing for each vehicle in the pipeline (input variables and output variables).
+
+ \item List of random variables stored for each component (vehicle) in the pipeline, if known. For black box components, we may not know the mechanisms, but we may know the input-output correlations (conditional probabilities).
+
+ 
+ \item The description of relations between input variables, if known. The variables may be discrete or continuous, and they may be structured (ordered) or unstructured.
+ 
+ \item For each variable: the description of relations between values of variable, if known. Are they i.i.d. (independent and identically distributed) or correlated? If correlated, what is their joint distribution? If i.i.d., what is the distribution of each variable? 
+
+ 
+
+ \item Order / Pattern / Systematicity / Compositionality: What order of input elements is assumed for proper task function? What order does the pipeline impose on the processed collection, and what order is imposed in the pipeline's output? The complexity of the process producing uotput based on input may vary from simple FIFO copying (First In First Out) to, for example, complex compositional (linear) operations (e.g., in CNNs) and be as well completely unknown. A televison signal was processed sequentialy (1D) but the output  displayed in a 2D structure (a TV screen) (cf. also XXX PICTURE from Donald Mac Kay book). Similarly, digital adders take ordered binary numbers (ordered strings of bits) as input and produce ordered binary strings as output: they preserve order though lose much information.
+ 
+ \item List of components (vehicles) and their task functions
+ 
+ \item List of causal connections between vehicles or list of their respective random variables correlations (if causal connections are not known, as in the black box case )
+ 
+ \item List of algorithms run by every vehicle (if known) or list of input-output correlations (if algorithm is not known =black box case ). For example, Shannon noisy channel is a black box with known input-output correlations (conditional probabilities). 
+ 
+ 
+ 
+ \end{itemize}
+
+
+\textcolor{red}{- subsections or numbered steps } 
+
+As an example, I will present a specification for the original Shannon communication model:
+
+
+\subsection{Shannon Communication Pipeline with Noisy Channel as Mechanism}
+
+Here I present Shannon's original communication model (\cite{shannon_mathematical_1948}) as an abstract example of a pipeline mechanism, whose parts implement deterministic or probabilistic functions (e.g., the channel's conditional probabilities).
+
+\begin{center}
+\resizebox{0.8\textwidth}{!}{
+ \begin{tikzpicture}[node distance=2cm, thick, every node/.style={font=\small}]
+ \node (source) [draw, minimum width=2.5cm, minimum height=1cm] {Source $S$};
+ \node (encoder) [draw, rectangle, right of=source, node distance=3.2cm, minimum width=2.5cm, minimum height=1cm] {Encoder};
+ \node (channel) [draw, rectangle, right of=encoder, node distance=3.2cm, minimum width=3cm, minimum height=1.5cm, fill=red!10] {Channel $P(y|x)$};
+ \node (decoder) [draw, rectangle, right of=channel, node distance=3.2cm, minimum width=2.5cm, minimum height=1cm] {Decoder};
+ \node (sink) [draw, right of=decoder, node distance=3.2cm, minimum width=2.5cm, minimum height=1cm] {Destination $E$};
+ \node (noise) [draw, rectangle, above of=channel, node distance=2cm, minimum width=2.5cm, minimum height=1cm, fill=blue!10] {Noise $N$};
+ \draw[->] (source) -- (encoder);
+ \draw[->] (encoder) -- (channel);
+ \draw[->] (channel) -- (decoder);
+ \draw[->] (decoder) -- (sink);
+ \draw[->] (noise) -- (channel);
+ \end{tikzpicture}
+}
+\end{center}
+
+Properties of Shannon's original "repetition code" pipeline 
+\begin{itemize}
+ \item \textbf{Task Function:} Reliable transmission or storage of information from point $S$ to point $E$. Intended as a mechanism when applied. This traditional description is also traditionally misleading.
+ The proper description should emphasize that no physical collection is \emph{transmitted} literally; instead, the system;s decoder vehicle reconstructs elements, e.g., the decoder may reconstruct elements one by one using a majority‑vote rule to guess which one was "sent". A particular ordering (FIFO) is  assumed for both sequences. Mutual information quantifies the reliability of the transmission—how well output elements match input elements—given the channel's conditional probabilities $P(y|x)$.
+ 
+ 
+ \item \textbf{Order / Compositionality / Systematicity:} The Shannon pipeline processes \emph{ordered} collections—sequences of elements ("symbols of the alphabet") ordered in strings ("words"). The mechanism that preserves order is always First‑In‑First‑Out (FIFO). FIFO is an order‑preserving process: whatever structure is present in the input will, in the noiseless case (or when noise is mitigated, e.g., via redundancy), remain available at the output and thus exploitable by downstream components. Because of this order‑preserving property, Shannon pipelines are at least "weakly" compositional, in the sense that if the sent message was compound, the output stays compound for further processing.\footnote{This make Shannon pipelines a Turing machine with oracle. In the noisy case with distorted transmition,  the order is preserved to the extent allowed by the particular construction of decoder (cf.  convolutional neural networks)}
+
+ \item \textbf{Encoder task function}: Increases the redundancy of the information before sending a "signal" through the Channel.
+ \item \textbf{Channel} here has no task function, it is modeled by matrix of conditional probabilities $P(y|x)$ that describe how the input collection $X^n$ is transformed into output collection $Y^n$ (is it a proper black box). It is affected by noise $N$ that randomly flips bits in the signal \emph{but does not abuse their order}.
+ \item \textbf{Decoder task function}: Decides by a majority vote rule if a bit was flipped and reconstructs the original message given the signal received from the channel.
+ \item \textbf{Is grounded / weakly semantic:} It is grounded in accuracy conditions - external of internal events being a  Source $S$. Further specification should provide the details of $S$. Real‑world implementations involve external collections (e.g., photon packets emitted by the environment) or internal collections (e.g., hormones, neurotransmitters, proprioceptive signals).
+\end{itemize}
+
+The Shannon pipeline is a foundational model for modeling information processing.
+
+\subsection{Shannon model with redundancy encoding and majority vote decoder}
+
+Naturally appearing noise in the channel causes errors.
+The historically first pipeline fights noise by increasing redundancy in the signal:
+
+\begin{figure}[h!]
+ \centering
+ \begin{minipage}{0.48\textwidth}
+ \includegraphics[width=\linewidth]{images/majority_vote.png}
+ \caption{Majority vote rule description in the coding scheme of the Decoder vehicle in the Shannon original pipeline}
+ \end{minipage}
+ 
+\end{figure}
+
+
+
+\subsection{Shannon model without FIFO order preservation}
+
+
+Imagine a variant of the original Shannon pipeline without FIFO order preservation. Let the input sequence be "ABCD." Without FIFO, the output could be any permutation (e.g., "CADB"). This would be equivalent to introducing a form of noise that permutes elements, leading to a complete loss of reliability for the transmission task. So, why order is preserved in the original Shannon pipeline at all? Is it because the information sent semantic or structural? We would rather say that it is because the semantic property of the pipeline that preserves the order in the collection sent, which in turn is a consequence of the architucture of pipeline.
+
+Original Shannon model processes the elements of sequences \textbf{"first in, first out"}, thus preserving their order in the output. \footnote{"Teletype and telegraphy are two simple examples of a discrete channel for transmitting information. Generally, a discrete channel will mean a system whereby \emph{a sequence} of choices from a finite set of elementary symbols $S_1,\ldots, S_n$ can be transmitted from one point to another"} (my emphasis) (\cite{shannon_mathematical_1948}, p. 379)
+
+
+If order can be "transferred" or rather "kept", can compositionality be transferred as well? This requires a pipeline that preserves relevant compositional structure. Notice, that FIFO order is as strong as can be for keeping order in the ideal case it is \emph{isomorphic}  to the input's order.\footnote{I find Zadrozny argument to be convincing that compositionality is so cheap that it can be achieved with every system that has encoding to natural numbers (ZADROZNY XXX)}
+
+
+
+\section {Pipelines landscape in cognitive science}
+
+Below I give some examples of information‑processing biological and artificial pipelines often discussed in cognitive science. According to my thesis, they should be studied through the lens of information theory as mechanistic information‑processing pipelines without need of positing mysterious new kinds of information.
+
+In general, identifying information‑processing pipelines in natural systems is a tedious scientific endeavour. Nizami estimates that there are millions of possible mappings of the Shannon model onto organisms given proposals in the literature since the first applications of information theory to neuroscience (\cite{nizami_information_2019}).
+
+Below I give sketchy descriptions of pipeline architectures (enumerated in the table), including their components, task functions, and algorithms for constituent vehicles.
+
+
+\subsection{Phototaxis pipeline}
+
+Cognitive causal processing pipeline in sponge larva is grounded in the Sun (or sunlight beams).
+
+\bigskip
+
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[>=stealth, node distance=12mm, every node/.style={align=center}]
+ % styles
+ \tikzstyle{block} = [draw, minimum width=28mm, minimum height=12mm, rounded corners=1pt]
+ \tikzstyle{thinblock} = [draw, minimum width=24mm, minimum height=12mm, rounded corners=1pt]
+ \tikzstyle{labelnode} = [inner sep=0pt]
+
+ % nodes
+ \node (source) {\includegraphics[width=2cm,height=2cm]{images/sun.png}};
+ \node[labelnode, right=12mm of source] (msg) {$W$\\\small photons collections};
+
+\node[thinblock, right=12mm of msg] (enc) {a part of cell};
+\node[labelnode, right=8mm of enc] (xn) {$X^n$};
+
+\node[thinblock, right=8mm of xn] (chan) {channel \\
+$p(y|x)$ };
+\node[labelnode, right=8mm of chan] (yn) {$Y^n$};
+
+\node[thinblock, right=8mm of yn] (dec) {cilia};
+\node[labelnode, right=8mm of dec] (est) {${A}$\\\small cillia movement};
+
+ % underbrace
+ % Draw underbrace
+ \draw [decorate,decoration={brace,mirror,amplitude=28pt}]
+ (enc.south west) -- (dec.south east)
+ node[midway,yshift=-34pt]{single cell};
+ 
+ 
+
+ \node[below=22mm of chan] (action) {\includegraphics[height=4cm]{images/sponge_larva.png}};
+
+
+
+ % arrows
+ \draw[->] (source) -- (msg);
+ \draw[->] (msg) -- (enc);
+ \draw[->] (enc) -- (xn);
+ \draw[->] (xn) -- (chan);
+ \draw[->] (chan) -- (yn);
+ \draw[->] (yn) -- (dec);
+ \draw[->] (dec) -- (est);
+
+ \end{tikzpicture}
+ }
+
+ 
+Input–output function does not require nervous control—in some sponge larvae, phototaxis is achieved by photosensitive ciliated cells that use light‑controlled rudder‑like cilia for phototactic steering without a nervous system (\cite{jekely_option_2015}).
+
+ 
+
+\subsection{Phototaxis representational pipeline: \\ grounded (weakly semantic) but not compositional}
+ We can measure mutual information between the "movements collection" \{\textit{stop, follow}\} and "receptive field collection" \{\textit{dark, dark-light, light-2s}\}. 
+ 
+ Phototaxis (in algae) occurs when whole organisms move toward a light source for photosynthesis.
+
+ \begin{minipage}[t]{0.45\textwidth}
+ \includegraphics[width=\linewidth]{images/phototaxis.png}
+ \end{minipage}
+ \hfill
+ \begin{minipage}[t]{0.45\textwidth}
+ \textbf{Phototactic movements in \textit{V. rousseletii}:}
+ Straight-ahead swimming in the dark. A sudden dark-light switch reverses flagellar beating in the anterior hemisphere, decelerating forward motion (photophobic response). \textbf{After 2 seconds,} only the illuminated side's cells reverse flagellar beating, turning the spheroid toward the light.
+ \tiny \textit{Adapted from \cite{ueki_how_2010}}
+ \end{minipage}
+
+ 
+\subsection{Cognitive misrepresenting pipeline of the agent in the environment}
+
+This notorius type of pipeline is crucial for misrepresentation and implements it using "natural information" tools from information theory. Many compression algorithms can be used in multidimensional setups to reduce the amount of information transmitted while preserving the essential structure of the data. Information‑processing efficiency reduces energy expenditure and can confer evolutionary advantage.
+Shannon's Rate–Distortion theory provides a framework for understanding the trade‑offs between noisy compression and fidelity in information transmission (\cite{martinez_representations_2019}).
+
+
+
+
+
+
+ \resizebox{\textwidth}{!}{%
+ \begin{tikzpicture}[>=stealth, node distance=12mm, every node/.style={align=center}]
+ % styles
+ \tikzstyle{block} = [draw, minimum width=28mm, minimum height=12mm, rounded corners=1pt]
+ \tikzstyle{thinblock} = [draw, minimum width=24mm, minimum height=12mm, rounded corners=1pt]
+ \tikzstyle{labelnode} = [inner sep=0pt]
+
+ % nodes
+ \node (source) {\includegraphics[width=2cm,height=2cm]{images/fly03.png}};
+ \node[labelnode, right=12mm of source] (msg) {$W$\\\small photons \\ ordered \\collection};
+
+ \node[thinblock, right=12mm of msg] (enc) {Retina};
+ \node[labelnode, right=8mm of enc, yshift=3mm] (xn) {$X^n$};
+ 
+ \node[thinblock, right=8mm of xn] (chan) {Channel / Brain / black box \\$p(y|x)$ };
+ \node[labelnode, right=8mm of chan] (yn) {$Y^n$};
+
+ \node[thinblock, right=8mm of yn] (dec) {Motor system};
+ \node[labelnode, right=8mm of dec] (est) {${A}$\\\small (selected) action};
+
+ % underbrace
+ % Draw underbrace
+ \draw [decorate,decoration={brace,mirror,amplitude=28pt}]
+ (enc.south west) -- (dec.south east)
+ node[midway,yshift=-34pt]{agent};
+ 
+ 
+
+ \node[below=22mm of chan] (action) {\includegraphics[width=4cm,height=4cm]{images/frog03.png}};
+
+
+
+ % arrows
+ \draw[->] (source) -- (msg);
+ \draw[->] (msg) -- (enc);
+ \draw[->] (enc) -- (xn);
+ \draw[->] (xn) -- (chan);
+ \draw[->] (chan) -- (yn);
+ \draw[->] (yn) -- (dec);
+ \draw[->] (dec) -- (est);
+
+ \end{tikzpicture}
+ }
+
+
+
+
+
+
+
+\subsection{\textcolor{red}{Convolutional Neural Network (CNN) Classifier}}
+Convolutional Neural Networks (CNNs) are pipeline architectures designed for spatially structured data (e.g. images). (Table XXX, pos XXXYYY)
+
+\begin{figure}[h!]
+ \centering
+ \includegraphics[width=0.7\linewidth]{images/cnn.jpg}
+ \caption{Typical CNN pipeline: convolutional layer extracts spatial features of previous layer, followed by fully connected layers for classification.}
+\end{figure}
+
+
+CNNs were inspired by the layered topology of biological visual systems. Fukushima transformed Hubel and Wiesel’s findings into a functioning model of the visual system. Multilayered pipelines have also been successfully applied to other domains, including NLP tasks. The transformer architectures used in most modern large language models process an input sequence through multiple layers, where each layer captures increasingly complex patterns using self‑attention. As pipelines, CNNs transform and exploit local order (spatial adjacency) via convolution and positional structure, making them natural examples order-exploiting and order-transforming pipelines.
+
+
+
+
+\section{Reformulations }
+
+
+Below  I will provide 4 sketchy reformulations of the gap view motivating problems reviewed above using the pipeline framework. 
+
+
+\subsection{Answering the "averaging problem"}
+
+
+To recollect, there are two premises invoked in favor of the "gap view":
+(1) theory of information only deals wih averages (expected values) of information 
+(2) to grasp meaning we need structure, and structure is lost when we average information 
+
+
+(1) is simply false, because information theory has also much to say about pipelines. I think (1) was initiated by Carnap and Bar-Hillel approach to measure information in sentences ("semantic information") inspired by Shannon entropy. Their idea, very roughly, was to average the log-probabilities of truth values of atomic sentence across a possible worlds. But giving the amount of information is just providing the scalar value; on the other hand the collections they were measuring for the sentence was the collection of the infinite truth values of given the sentence across possible worlds. This approach to information "carried" by structured, languge semantic representations leads not only to well known paradoxes, but is useless in computing amount of information in plain atomic sentences (computable only for tautologies, contradictions and mathematical truths) \footnote{ Following Carnap and Bar-Hillel (1952), the amount of semantic information contained in a sentence~$\phi$ is defined as the negative logarithm of its logical probability~$p(\phi)$. Formally: $I(\phi) = -\log_2 p(\phi)$
+where $p(\phi)$ is the total probability mass of all possible worlds in which~$\phi$ holds, i.e.
+$p(\phi) = \sum_{w_i \in W_\phi} P(w_i)$
+The measure~$I(\phi)$ thus represents the informational content of a sentence as inversely related to the likelihood of its truth across possible worlds: the less probable the truth of~$\phi$, the greater the information it conveys. A tautology, having $p(\phi)=1$, carries no information ($I(\phi)=0$), whereas a contradiction, with $p(\phi)=0$, would in principle carry infinite information.
+This definition can be reformulated in an expectation-like form, expressing the information content as the average of the negative log-probabilities of the sentence’s truth across all possible worlds:
+
+\[
+I(\phi) = - \sum_{w \in W} P(w)\,\log P(\phi = \text{true in } w)
+\]
+
+In this sense, $I(\phi)$ may be understood as the expected information (in bits) associated with the truth of~$\phi$, weighted by the prior probabilities~$P(w)$ of the worlds themselves. This interpretation emphasizes the analogy between Carnap and Bar-Hillel’s semantic measure and Shannon’s expected information, while maintaining a truth-conditional semantics grounded in possible-worlds probability distributions.}
+The advance in theory of meaning came with the "embeddings" approach (Firth, Rumelhart, Hinton, Bengio) 
+
+Theory of information describes informational pipelines and it proceeds under common assumptions that pipelines preserve order of processing. This is at least obvious in the case of original Shannon communication models but also in Multi Access Channels (\cite{cover_elements_2006}).
+
+If (1) is not true, we can ask if - (2) being true - can we grasp structure or order. The answer is positive, because the pipelines \emph{at least preserve order} of processing by default (FIFO). The FIFO assumption is pervasive in all information theory and simply often not mentioned explicitly. It has fundamental role enables us to encode structured data such as numbers in binary positional encoding, vectors, vector based models for compositional meaning (\cite{mitchell_composition_2010}) and logical operators (\cite{grefenstette_formal_2013}) and in effect preserve structure of all the data in of the applications of information theory such as image storage, compression, etc. 
+
+In cognitive science, FIFO assumption points to the richness of possible hyperparameters to the cognitive pipelines. \footnote{It is perhaps easier to think about telegraphs that do not preserve order of processing: they would be rather useless. We would describe unreliability in transfer caused by order abuses as as caused by additional source of noise in the channel.}
+
+
+
+
+\subsection{Answering to the Rathkopf's Levels of Organization argument}
+
+\textbf{Mechanistic reformulation:} The bifurcation dissolves when we recognize that different levels mentioned by Rathkopf correspond to two levels of description for vehicles recognized within the same physical object (brain)
+
+Individual neurons process neural spikes collections via electrochemical pipelines, and these collections and pairs of these collections are measurable by Shannon entropy and mutual information. At the same time neural assemblies compose these into structured patterns that support systematic representations, what we recognise in systematic behaviours downstream. There are no two kind of information to take into account, but there are two levels of description for brain that model different vehicles within the same complex object. As is many cases of complex objects, the properties of high level model are not in general predictable given the properties of low level model (XXX ???).
+
+\subsection{Answering to the  Gricean Natural vs. Non-Natural Meaning argument}
+
+Grice's distinction between natural meaning ("Those spots mean measles") and non-natural meaning ("Those three rings mean the bus is full") seems to require two fundamentally different kinds of information (\cite{grice_meaning_1957}).
+ 
+\textbf{Mechanistic reformulation:} Both cases involve Shannon information processed through extremely different pipeline architectures. Natural meaning involves a direct causal pipeline from virus to immune response to skin inflammation to visual spots—a relatively simple correlational pipeline with high mutual information between Source and Destination collections. Full explanation of non-natural meaning (semantic information) pipeline involves a chain of historical pipeline reaching the baptizing event where human agents have initiated the arbitrary mappings (three rings mean "bus full") and passed them by learning pipelines through social interactions.
+
+Again, the difference lies not in the kinds of information but in the pipeline's specifications: one emerges from short-range biochemical causal chains, the other from long-range social interaction. Both preserve systematic correlations, but through different mechanistic pathways. Importantly, the latter is extremely sensitive to events causing malfunction, which explains the possibility of misrepresentation and semantic opacity in language. Thus, transmission of information is not simply law-based (contrary to Dretske and his xerox principle (\cite{dretske_knowledge_1981})) but hinges on noisy, extremely complex pipelines.
+
+ The pipeline view also resolves the "vervet monkeys" dilemma (\cite{martinez_representations_2019} XXX). Visual channels compresses the information coming  to extremely high dimentional spatio-temporal signal reaching the retina perceptive field to few actions (3 alarm calls) which are downstream "social signal" in the social pipeline.  The whole pipeline can naturally \emph{misrepresent} mostly due to enormous distortion of the signal from retina to alarm calls. (Notice, that any causal intervention - even a cosmic rays from the sky can abuse the vehicles during the proces of classsification in this exteremely noisy setup) Again, the illusion of two kinds of inforamtion is explained by the properties of the pipeline.
+
+\subsection{Answering to the Dennett's Trafalgar Square argument}
+ 
+A very similar argument is to be placed here, as Trafalgar square problem is a result on Grice distinction.
+
+\textbf{Mechanistic reformulation:} Each observer comprises a different information-processing pipeline, yet all pipelines are grounded in the same source event which emitted a collection of photons and produced systematically similar outputs when queried. Sherlock's visual processing pipeline directly encodes the spatio-temporal collection of photons emitted at the scene and processes it so that it behaves in a linguistically systematic way. "Journalistic" pipelines process this through multiple vehicles: witnesses → reporters → readers. Despite different internal mechanisms, all pipelines tend to preserve the essential systematic structure of the event through order-preserving transformations, especially when the "grapevine" of pipelines is active in the business of reporting. Any exhaustive mechanistic description of this network of pipelines is a very ambitious scientific project. There is no consensus in neuroscience on how to map pipelines onto neural structures (\cite{nizami_information_2019}). There is also growing evidence of mind-reading technologies that can reconstruct at least some features of the "shared semantic information" from brain activity. The RSA method may be interpreted as a way of mapping activity of different pipelines processing the same source event (\cite{kriegeskorte_representational_2008}) and thus revealing the "shared semantic information" across different neural architectures.
+
+The "shared semantic information" is actually the convergent output of multiple pipelines processing overlapping collections from the same source, maintaining systematic correlations across different processing architectures.
+
+Similarly, Searle's Chinese Room appears to process Chinese language systematically without understanding, suggesting that (Shannon) "correlational" information processing cannot capture genuine semantic content ("does not understand") (\cite{searle_minds_1980}).
+
+\textbf{Mechanistic reformulation:} The Chinese Room implements a lookup table pipeline that preserves input-output correlations without internal compositional and learned capacities.
+In this case the pipeline (operator in the Chinese room) does not make use of proper causal structures in the language processing system, what was pointed out by Searle (\cite{searle_minds_1980}). However, if we consider the room as a pipeline mechanism that operates on N-gram there we could argue that large language model trained on mostly turh-containing corpus is at least grounded and systematical 
+ but that will still not imply \emph{understanding} language which is multimodally grounded pipeline. 
+
+ A fully semantic pipeline requires not just systematic (compositional) processing mechanism grounded in accuracy conditions — all features absent in the Chinese Room's setup.
+
+To sum up: I have tried to reformulate all 4 problems within the resources of information theory. In each case the mechanistic reformulation dissolves the need for multiple kinds of information, replacing it with different pipeline architectures processing collections in systematic ways. In three of them main culprit seems to be lack or impossibility of proper mechanistic descriptions of for the "high" level models of pipelines involved. This is very commom lack when dealing with complex systems such as brains or social systems. 
+In the fourth case (averaging problem) the culprit is misunderstanding of the the range of capabilities of Shannon information theory with respect to order handling and preservation.
+
+
+\section{Objections and Replies}
+\label{sec:objections}
+
+
+\textbf{Objection1: Why is positing many kinds of information a problematic with respect to theoretical virtues given it is adequate? The principle of ontological parsimony is not relevant if the taxonomy itself is adequate (XXX ???).}
+
+
+To show that my view is \emph{adequate}, let us start with an analogy. Imagine we try to build a theory of drivers. We begin by distinguishing night drivers, bus drivers, school bus drivers, etc. We could split our scientific investigation and proceed to build a separate theory for each kind. But eventually, we would recognize the unity behind this taxonomy: all these kinds of drivers are so called only because they share the relational property of being drivers of some object in some context. Our investigative focus should shift to the mechanism involved. For example, to answer the question "What is the maximal speed of a night driver?" is not adequate- it is adequate to ask "What maximum speed does the car with the driver inside achieve in that context?"
+
+
+This shift is natural once the research target is the mechanism, not merely the objects processed by it. My proposal is not just a regulatory metaphysical shift without implications for scientific practice. One learns much more by investigating the relational properties and mechanisms than by focusing solely on the objects themselves—and neuroscientists already do this.
+
+
+
+
+\textbf{Objection2: Philosophers get used to speak and think in terms of kinds of information.
+}
+This is partly a result a pervasive linguistic confusion. The phrase “semantic information” is more akin to “young driver” than to “taxi driver.” Grammatically, both semantic information and young driver are adjective–noun phrases: the adjective (semantic, young) describes an intrinsic property of the noun. But, as I have shown, semantic information is not a distinct kind of information but rather a property of the information processing pipeline. 
+
+A young driver is a driver with the property of youth; semantic information is information with the property of meaningfulness - but the property here is a property of the pipeline that processes the information (collection), not of the information (collection) per se.
+
+A taxi driver is a noun–noun compound, where taxi does not ascribe a property of driver but specifies a relation to another entity (a taxi). "Semantic information" does not express property of information and this way of presentation is misleading.
+
+In "young driver", the adjective young attributes an intrinsic feature of the driver — his age — which he has in virtue of the way he himself is. A duplicate of the same person would preserve that youth, regardless of environment, - if we adopt Lewis definition. \footnote { "An intrinsic property is one that a thing has in virtue of the way that thing itself is, while an extrinsic property depends on relations to other things or to the larger whole of which it is a part" (\cite{sep-intrinsic-extrinsic} ). Lewis notes that “a sentence that ascribes intrinsic properties to something is entirely about that thing,” whereas ascriptions of extrinsic properties are “not entirely about that thing, though they may be about some larger whole which includes it as part.” (\cite{lewis_extrinsic_1983}) Duplicates, therefore, never differ with respect to their intrinsic properties, though they may differ in extrinsic ones.} 
+
+"Taxi driver" encodes an extrinsic or relational property: one is a taxi driver only in virtue of being related to a taxi (and the social role of driving it). Duplicating the individual without that external relation would remove the property.
+
+
+Similarly, I claim that "semantic information" in the mechanistic view of information pipelines says more about pipeline than about the collection. It would loose its meaning if the pipeline were removed - as in a well known case of accidentally semantic information: a thousand monkeys typing Shakespeare's "Hamlet" in some period of time - we would not say that their writing team produces semantic information, and we may safely say that the same is true in case of Chinese Room argument. The Room does not produce semantic information, because the pipeline is not a proper semantic system (XXX Searle, esp. his condition for semantic system and response to Fodor ).
+
+The driver may acuire some properties as esult of his driving a taxi (e.g. perfect knowledge of the city), but they would be not present as his properties if he never were a taxi driver (or probability of it would be dismissible). Same applies with information (collection): if we see order or pattern in the collection we are immediately referred to some process that imposed it. This can be a process present in relatively simple physical system, like star, or complex, like DNA, but this is again - pipeline property. 
+
+To sum up, one cannot discover interesting properties of taxi driver-related phenomena by studying drivers' properties only. She needs to study taxis (as mechanisms).
+
+
+
+\textbf{Objection3: How can entropy as measure of variability of collection be related to "everyday" concept of the amount of information?}
+
+
+The “everyday” concept of information carried by text messages ("Jane Austen concept) was first grasped qualitatively by (\cite{hartley_transmission_1928}) and with time many more paradigmatic examples of its application , e.g., the Twenty Questions game (\cite{carcassi_variability_2021}). There are also many other intuitions the relate these concepts, like \emph{reducing uncertainty} by reducing the amouont of possible states in consideration. 
+
+
+\textbf{What examples of compositional pipelines can we recognize in biological cognitive agent other than human beings?}
+
+The behaviour of the biological agents \emph{ often is} compositional and should be recognized as such. In cognitive pipelines shaped by natural selection, finite compositional structure commonly emerges. \emph{Why I think ant's foraging and bees dance are compositional (XXX I believe it is for another article)} However this statement only stays a hypothesis until we invastigate the pipelines in question in more detail.
+
+
+\section{Implications for Cognitive Science}
+\label{sec:implications}
+
+
+There are no metaphisically diffrent kinds of information to invastigate. The kinds of pipelines are left as a vast domain of scientific invastigation and invention.
+
+This paper aims to change the focus of cognitive science explanations from distinct "kinds of information" to mechanistic information-processing pipelines. I draw on three theoretical virtues discussed in (\cite{milkowski_cognitive_2022}) as salient for supporting these core ideas. I will now briefly discuss these motivating virtues and assess their satisfaction after the proposed shift.
+
+Let me start with the \emph{Unification} virtue. The theoretical virtue of scope, often equated with unification, was recognized by Kuhn (XXX) as a core virtue. Unification concerns the ability of a theory or framework to cover or connect a broad range of phenomena or concepts. Moving away from a fragmented ontology of "kinds" of information satisfies this virtue. Pipeline-based explanations aim to explain cognitive phenomena without multiplying kinds of information and dismiss the "gap view" as an illusion, while greater unification of the project of naturalization of semantics seems achievable. As for \emph{Simplicity}, the central thesis—that predicates like "semantic" or "natural" are merely shorthands for describing properties of pipelines, not distinct kinds of information—is designed to simplify the ontological commitments of cognitive science. The \emph{Computational Efficiency and Tractability} virtue identifies computational efficiency as a specific virtue of computational models, noting that its prominence has increased with the rise of modern modeling. It is an instrumental norm: models that are more efficient are better means for achieving scientific goals. The proper task of cognitive science, in the pipeline view, is to investigate information-processing mechanisms, often modeled mathematically by graphs of functions of random variables. Since pipelines are mechanisms that process collections, and examples include highly complex (CNN) classifiers, computational virtues are crucial. Also, the pipeline approach is deeply concerned with the limitations of processing information (e.g these  described by rate–distortion trade-offs, which contribute to explain representation), and how computationally  efficient the pipeline must be for implement given task function. The move to the mechanistic framework is further supported because information theory supplies concepts for vehicles: mechanisms, parts, interactions, and task functions, on top of quantitative tools such as mutual information, to the cognitive scientist's explanation toolbox. \emph{Accuracy and Reliability} virtue. Accuracy is a classical virtue analyzed by Kuhn. In the context of mechanistic pipelines, accuracy relates to how successfully the mechanism performs its task function. As we saw, it does not have to be the reliability of transfer only but also classification, (mis)representation, mass steering, next-percept prediction, next-token generation—the list is probably open for cognitive science investigations. However, the effectiveness of a pipeline in performing any task function is often defined by its accuracy in achieving the task (e.g., distance from the proper output, such as cross-entropy). The proposed pipeline ontology enables grounding the cognitive pipeline in accuracy conditions, which is crucial for explaining the "aboutness" or intentionality of the semantic pipelines.
+
+
+What about other dozens of "kinds" of information invastigated in the literature?  I focused on one pair, although other notions of information in the literature may be successfully addressed by a "pipeline" reframing as I suggest below. For instance, in the case of biological information the biochemical pipelines seem a standard scientific model (cf. Krebs cycle, DNA transcription). I end with the presumption that the gap view is the result of a lack of proper mechanistic description of the pipelines involved in processing the collections in question. Getting gap view removed from science brings greater unification of the project of naturalization of semantics, and the new scientific research questions that arise as well as reducing the metaphysical ones concerning "kinds of information", a goal that is inline with Carcassi "crisp" view of entropy as a universal concept for all sciences. The task is then not to expand the taxonomy of kinds of information, but to investigate the pipeline mechanisms that process collections. 
+
+Finally, why do we think there are many kinds of information? I argue that theoretical confusion arises from attributing pipeline properties to information itself. For each of the four problem cases, the property ascribed to "information" is in fact a property of the pipeline processing that information.
+
+
+
+
+
+\section{Conclusions}
+\label{sec:conclusion}
+
+
+
+
+Information theory turns out to be well equipped as a quantitative and qualitative theoretical foundation for cognitive science, especially structural representation theory.
+
+In mechanical reading and most standard setup, information is any collection of worldly objects, ordered in some (previous) process and information measure (Shannon entropy) is abstract statistical measure of variability of the collection. It is really hard to consequently mistake information for information measure, however it happens in philosophical literature. And so, the ontology of ordered collections and pipelines brings rather trivial explanation how (so-called) "Shannon information" can be (structurally) causal in everyday Sloman and MacKay sense, that is how it can cause, work, change or be changed, and be interpreted in low-level physical sense of interaction by biological processes and linguistic behaviour as well. 
+
+
+Each debate on kinds of information is finally a debate on kinds of pipelines that process the collections. There is no point of filling the gap in this reshuffled puzzle. My explanatory strategy mechanistic: instead of positing two sui generis kinds of information (Shannon vs. semantic), I explain the statements about kinds of information as shorthands for describing the properties of the mechanisms (pipelines).
+
+The rudimentary version of Shannon theory of information assumes the order of processing elements of the collection, what in general is enogh to encode any kind of structure may be further achieved and at least preserved (perhaps by means of linear encoding, which in this case is done by identity function indexed to the position in the ordered collection). In fact, as it preserves order by FIFO mechanism, it is extremely well suited to process compositional structures, as compositionality is achievable with ordered collections (Zadrozny XXX). \footnote{Zadrozny shows that any semantics can be represented compositionally, provided that the meaning of expressions are encoded as sets of natural numbers. The key idea is to use a systematic encoding scheme that maps complex expressions to unique sets of numbers based on their syntactic structure. By doing so, the meaning of an expression can be derived from the meanings of its parts in a compositional manner. This result challenges the traditional view that compositionality is a restrictive constraint on semantic theories, demonstrating instead that it can be achieved through appropriate encoding strategies. } In biological systems, the order is typically imposed by pipelines that massively process spatio-temporal structured collections of photons. These pipelines may often be described as \emph{cognitive maps}. XXX Cf. ants dead reckonig capabilities, bee waggle dance and many more (Barbara Webb https://doi.org/10.1098/rspb.2023.0767 XXX ). 
+
+
+As the gap between kinds of information does not exist, the theoretical task is not to search for a theory for each kind of information but to discover, invent, and invastigate the properties of pipelines that process information in each case. 
+
+
+
+
+
+\bigskip
+\noindent \textbf{\textcolor{red}{Acknowledgments.}} 
+\textcolor{red}{(In the version submitted for review, omitted / anonymized.)}
+
+\printbibliography
+
+\appendix
+
+\newpage
+
+\tableofcontents
+ 
+
+\end{document}

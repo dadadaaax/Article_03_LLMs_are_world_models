@@ -1,5 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{stmaryrd}
 \usepackage{times} % Times New Roman for pdfLaTeX
 \usepackage{tikz}
 \usepackage{setspace}
@@ -86,7 +88,7 @@ When stochastic parrots know truths. words2vec is  grounded, LLMs even more. Wor
 
 
 
-## 2025-11-24 20:58:46
+2025-11-24 20:58:46
 
 to express the Humean principle governing the truth of the statement "Apple is red." In Hume's philosophical framework, the truth of this sentence is fundamentally established by the conjunction or co-occurrence of the idea of "Red" with the complex idea of "Apple" in our experience.
 This argument can be broken down using the terminology regarding impressions, ideas, and matters of fact:
@@ -94,7 +96,7 @@ This argument can be broken down using the terminology regarding impressions, id
 The statement "Apple is red" concerns Matters of Fact, which relate to "real existence". Knowledge of matters of fact is obtained only a posteriori (by consulting past experience), unlike necessary truths like mathematics.
 The contrary statement ("The apple is not red") is still conceivable and implies no contradiction, proving it is a matter of fact, not a relation of ideas
 
-## 2025-11-24 20:59:59
+2025-11-24 20:59:59
 
 to express the Humean principle governing the truth of the statement "Apple is red." In Hume's philosophical framework, the truth of this sentence is fundamentally established by the conjunction or co-occurrence of the idea of "Red" with the complex idea of "Apple" in our experience.
 This argument can be broken down using the terminology regarding impressions, ideas, and matters of fact:
@@ -102,15 +104,15 @@ This argument can be broken down using the terminology regarding impressions, id
 The statement "Apple is red" concerns Matters of Fact, which relate to "real existence". Knowledge of matters of fact is obtained only a posteriori (by consulting past experience), unlike necessary truths like mathematics.
 The contrary statement ("The apple is not red") is still conceivable and implies no contradiction, proving it is a matter of fact, not a relation of ideas
 
-## 2025-11-24 21:00:03
+2025-11-24 21:00:03
 
 Matters of fact, by contrast, can be known only a posteriori (i.e. by consulting past experience), since they do not concern just the internal relations between our ideas, but rather how those ideas go together in the actual world (e.g. it is a matter of fact whether the idea of gold coexists ‘externally’ with the idea of a mountain, i.e. whether there is in fact a golden mountain). For this reason there is no internal contra-diction in supposing any matter of fact to be otherwise—its falsehood is distinctly conceivable—and it follows that no matter of fact can be demonstrated a priori to be true. Thus no matter of fact is intuitively or demonstratively certain.
 
-## 2025-11-24 21:02:07
+2025-11-24 21:02:07
 
 Simple perceptions or impressions and ideas are such as admit of no distinction nor separation. The complex are the contrary of these, and may be distin-guished into parts. Tho’ a particular colour, taste, and smell are qualities all united together in this apple,’tis easy to perceive they are not the same, but are at least distinguishable from each other. (T 1.1.1.2)
 
-## 2025-11-24 21:03:18
+2025-11-24 21:03:18
 
 Our belief in this co-occurrence is derived entirely from experience. If we have consistently observed that the sensible qualities defining the object are conjoined with the sensible quality of redness, the mind is determined by custom to expect that conjunction upon seeing the object
 
@@ -125,30 +127,358 @@ Thaen i consider a Report producing setup (an observer and his environment)
 
 
 
-are par excellence WORLD MODELS
+LLMs are par excellence WORLD MODELS
 
 
 
 by Humean principle of coocurence
 
 
-LLM are WORLD models
-Cut the crap.
+
 I will sketch a proof based on semantic model of language taken from Quine and show how it gives grounding to all modern language models based on coocurence.
 
-1. world model ala Tarski:
 
-model
-set of objects  t1...tn
+\section{Classic structural, semantic setup  }
+1. To define the world-language relations it is enough to take the world model (a structure) ala Tarski:
 
-set  properties P1...Pn
 
-2. Reporting
+
+Let the domain $D$ be a non-empty set of $n$ objects:
+$
+D = \{ a_1, a_2, \dots, a_n \}.
+$ . Let the language contain $m$ predicate symbols:
+$
+R_1, R_2, \dots, R_m,
+$, where each predicate $R_i$ has a fixed arity $k_i \geq 1$. In any structure $\mathcal{M}$, each predicate symbol $R_i$ is interpreted
+as a $k_i$-ary relation on $D$, that is: $R_i^{\mathcal{M}} \subseteq D^{k_i}.$
+
+Individual constants $c_1, \dots, c_r$ (if present) are interpreted as
+elements of the domain: $ c_j^{\mathcal{M}} \in D. $
+
+
+\section{Language}
+
+The language $\mathcal{L}$ contains:
+\begin{itemize}
+    \item variables $x_1, x_2, x_3, \dots$
+\textbf{    \item (optionally) individual constants $c_1, \dots, c_r$
+}    
+\textbf{    \item predicate symbols $R_1, \dots, R_m$ with arities $k_i$
+  \item logical symbols $\neg, \land, \lor, \rightarrow, \forall, \exists$
+}  
+\end{itemize}
+
+
+As I am not interested in identity formulas here, I do not include identity symbols in the language.
+For brevity, I will also omit open formulas and focus on sentences, that is formulas with no free variables.
+
+
+
+If $R_i$ is a $k_i$-ary predicate symbol and $t_1, \dots, t_{k_i}$ are terms,
+then
+\[
+R_i(t_1, \dots, t_{k_i})
+\]
+is an \emph{atomic formula}. Equality between two terms $t_1$ and $t_2$,
+when included, is also an atomic formula:
+\[
+t_1 = t_2.
+\]
+
+
+\section{Tarski-Style Truth Definition}
+
+A structure for the language $\mathcal{L}$ is a tuple:
+\[
+\mathcal{M}
+= \langle
+D,\;
+R_1^{\mathcal{M}}, \dots, R_m^{\mathcal{M}},\;
+c_1^{\mathcal{M}}, \dots, c_r^{\mathcal{M}}
+\rangle,
+\]
+where:
+\begin{itemize}
+\textbf{    \item $D$ is a non-empty domain,
+    \item each $R_i^{\mathcal{M}} \subseteq D^{k_i}$,}
+    \item each constant $c_j^{\mathcal{M}}$ is an element of $D$.
+\end{itemize}
+
+A variable assignment $s$ is a function mapping variables to elements of $D$:
+\[
+s : \mathrm{Var} \to D.
+\]
+
+The denotation of a term $t$ relative to $\mathcal{M}$ and $s$ is defined by:
+\[
+\llbracket t \rrbracket^{\mathcal{M}, s} =
+\begin{cases}
+s(t) & \text{if $t$ is a variable}, \\
+c^{\mathcal{M}} & \text{if $t$ is the constant symbol $c$}.
+\end{cases}
+\]
+
+\subsection*{Atomic Formulas}
+
+\[
+\mathcal{M}, s \vDash R_i(t_1, \dots, t_{k_i})
+\quad\text{iff}\quad
+(\llbracket t_1 \rrbracket^{\mathcal{M}, s},\dots,
+ \llbracket t_{k_i} \rrbracket^{\mathcal{M}, s})
+\in R_i^{\mathcal{M}}.
+\]
+
+If equality is included:
+\[
+\mathcal{M}, s \vDash (t_1 = t_2)
+\quad\text{iff}\quad
+\llbracket t_1 \rrbracket^{\mathcal{M}, s}
+=
+\llbracket t_2 \rrbracket^{\mathcal{M}, s}.
+\]
+
+\subsection*{Boolean Connectives}
+
+\[
+\mathcal{M}, s \vDash \neg \varphi
+\quad\text{iff}\quad
+\mathcal{M}, s \not\vDash \varphi.
+\]
+
+\[
+\mathcal{M}, s \vDash (\varphi \land \psi)
+\quad\text{iff}\quad
+\mathcal{M}, s \vDash \varphi
+\text{ and }
+\mathcal{M}, s \vDash \psi.
+\]
+
+\[
+\mathcal{M}, s \vDash (\varphi \lor \psi)
+\quad\text{iff}\quad
+\mathcal{M}, s \vDash \varphi
+\text{ or }
+\mathcal{M}, s \vDash \psi.
+\]
+
+\[
+\mathcal{M}, s \vDash (\varphi \rightarrow \psi)
+\quad\text{iff}\quad
+\mathcal{M}, s \not\vDash \varphi
+\text{ or }
+\mathcal{M}, s \vDash \psi.
+\]
+
+\subsection*{Quantifiers}
+
+For $d \in D$ we define $s[x \mapsto d]$ to be the assignment equal to $s$
+except that it sends $x$ to $d$.
+
+\[
+\mathcal{M}, s \vDash \forall x\, \varphi
+\quad\text{iff}\quad
+\text{for all } d \in D,\;
+\mathcal{M}, s[x \mapsto d] \vDash \varphi.
+\]
+
+\[
+\mathcal{M}, s \vDash \exists x\, \varphi
+\quad\text{iff}\quad
+\text{there exists } d \in D
+\text{ such that }
+\mathcal{M}, s[x \mapsto d] \vDash \varphi.
+\]
+
+A sentence $\sigma$ (no free variables) is \emph{true in $\mathcal{M}$} if
+$\mathcal{M}, s \vDash \sigma$ for every assignment $s$.
+
+
+
+
+
+2. expand it to situations ala BArwise 
+
+Think about the perceptive field of a researcher on a distant island througthout the year.
+He sees situations. Apples ripe, change colors form green to red 
+
+"At time t, object a has property P"
+
+
+
+\[
+\begin{aligned}
+& t \models P(c_1),\quad t \models Q(c_2),\quad t \models R(c_4),\quad t \models S(c_3),\\[4pt]
+& t \not\models P(c_2),\quad t \not\models Q(c_3),\quad t \not\models R(c_1),\quad t \not\models S(c_4).
+\end{aligned}
+\]
+
+
+
+
+
+
+\section{Reporting}
+
+The world is a Sources of situations.
+At time t the observer (language user) reports what he sees.
+
+For example, he sees that \textit{apple a is red}, \textit{banana b is yellow} and bear chases rabbit d
+Imagine he is very precise and rarely makes mistakes. 
+
+
+One day he thinks that he may simplify his job and simply make a list 
+of tokens: Hp for Pigeon hatched.
+
+This simplification however brings the resemblance to the concept of OOCURANCE.
+
+
+\footnote{ Coocurence in the notation is very old practice. COnsider hierogliphs where symbols must have been close to each pther to describe a situation.}
+
+
+
+\begin{table}[h]
+\centering
+\begin{tabular}{c|c|c|c|c}
+\textbf{Predicate-Object} & $c_1$ & $c_2$ & $c_3$ & $c_4$ \\
+\hline
+$P$ & yes & no  &     &     \\
+$Q$ &     & yes & no  &     \\
+$R$ & no  &     &     & yes \\
+$S$ &     &     & yes & no  \\
+\end{tabular}
+\caption{Predicate–object table at time $t$.} 
+\end{table}
+
+Another way of representing the same information about situation $t$:
+\begin{table}[h]
+\centering
+\begin{tabular}{c|c|c|c|c}
+\textbf{Predicate-Object} & $c_1$ & $c_2$ & $c_3$ & $c_4$  \\
+\hline
+$P$ & 1 & 0  &     &     \\
+$Q$ &     & 1 & 0  &     \\
+$R$ & 0  &     &     & 1 \\
+$S$ &     &     & 1 & 0  \\
+\end{tabular}
+\caption{Predicate–object coocurence table at time $t$ (by numbers).} 
+
+\end{table}
+
+\section{The coocurence interpretation}
+In this simplified model the Observer simply reports what he sees in timeframe $t$ by producing a list of tokens corresponding to properties observed to hold of objects in his perceptive field.
+Now, tokens coocurence gives information about the world: it is the only source of information about the world the Receiver will have.
+
+The Obeserver build  now the Encoder: he invents the word2vec compressor. 
+
+
+
+\section{World2vec pipeline:  information semantic pipeline specification}
+
+The wholepipeline we should consider is world2vec and  not merely word2vec (forgive me the pun).
+
+Lets look at the system now as the information theory pipeline:
+
+Now lets see the whole semantic pipeline, grounded in the events of whole years (365 days) which makes for a Source of the pipeline. 
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=1.5cm,
+    box/.style={rectangle, draw, minimum width=2.5cm, minimum height=1cm, text centered, rounded corners, align=center},
+    arrow/.style={-{Stealth[length=3mm]}, thick}
+]
+
+\node[box] (source) {Source (situations)};
+\node[box, right=of source] (observer) {Observer\\(general classifier)};
+\node[box, right=of observer] (reports) {Reports};
+\node[box, right=of reports] (model) {Word2vec\\or BERT};
+\node[box, right=of model] (receiver) {Receiver's output};
+
+\draw[arrow] (source) -- (observer);
+\draw[arrow] (observer) -- (reports);
+\draw[arrow] (reports) -- (model);
+\draw[arrow] (model) -- (receiver);
+
+\node[below=0.3cm of receiver, text width=3cm, align=center, font=\small] {prompted predicate $\to$ objects\\prompted object $\to$ predicates};
+
+\end{tikzpicture}
+\caption{World2vec information semantic pipeline.}
+\end{figure}
+
+
+
+
+
+The Source consists of 365 daily situations observed throughout the year. Each situation is a configuration of objects ($c_1, \ldots, c_4$) instantiating properties ($P, Q, R, S$). The Observer acts as a general classifier, perceiving these situations and producing Reports—sequences of tokens encoding which predicates hold of which objects at each time $t$. These Reports form a corpus where the fundamental information coming from the world is carried by the \emph{co-occurrence patterns} of predicate-object pairs. 
+
+The Word2vec or BERT model then processes this corpus, learning vector representations that capture the statistical regularities of token co-occurrence. Crucially, because the Reports are systematically grounded in real worldy situations (the Observer reports only truths), the co-occurrence patterns in the corpus reflect genuine worldly relations. Thus, the model's learned representations preserve information about the structure of the Source itself.
+
+Finally, the Receiver can query the model: given a predicate, retrieve associated objects; given an object, retrieve associated predicates. Because co-occurrence in the Reports mirrors co-occurrence in the world (objects and properties that appear together in situations appear together in Reports), the model's outputs carry semantic information about the world—not merely statistical patterns divorced from meaning.
+
+
+\section*{Example Report}
+
+Consider a single day's observation (day $t=137$). The Observer perceives the following situation and produces this report:
+
+\begin{quote}
+\texttt{Red(apple\_1), Ripe(apple\_1), Yellow(banana\_2), Fresh(banana\_2), Hopping(rabbit\_3), Fast(rabbit\_3)}
+\end{quote}
+
+In token sequence form, this becomes:
+\begin{center}
+\texttt{Red apple\_1 Ripe apple\_1 Yellow banana\_2 Fresh banana\_2 Hopping rabbit\_3 Fast rabbit\_3}
+\end{center}
+
+The co-occurrence structure is evident: \texttt{Red} and \texttt{Ripe} both co-occur with \texttt{apple\_1}, while \texttt{Yellow} and \texttt{Fresh} co-occur with \texttt{banana\_2}. Over 365 such daily reports, systematic patterns emerge—e.g., \texttt{Red} frequently appears near \texttt{apple}, and \texttt{Hopping} near \texttt{rabbit}—which the model learns to represent in vector space.
+
+Finally, the Receiver can query the model: given a predicate, retrieve associated objects; given an object, retrieve associated predicates. Because co-occurrence in the Reports mirrors co-occurrence in the world (objects and properties that appear together in situations appear together in Reports), the model's outputs carry semantic information about the world—not merely statistical patterns divorced from meaning.
+
+
+\section{Real LLM are semantic to some extent}
+
+The real applications we use are not so: the noise in the world-representing pipeline comes from at least two sources:
+ - LLMs are pre-trained not on reports of truths but on all texts available over the internet, much of it is fantasy, disinformation etc; 
+ - negative sampling tokens  in the case of word2vec skip-gram method is not precise (random batches taken from Zipfs distribution )
+
+
+\section{World2vec semantic pipeline capacities}
+
+We can measure the capacity of each channel in the pipeline using Shannon's information theory. The Source's entropy quantifies the uncertainty in the situations observed over the year. In this simplest model ala Tarski here discused the entropy is zero if the world is deterministic and the observer is perfect.
+
+The Observer's classification accuracy affects how much of this information is preserved in the Reports. The Word2vec/BERT model's ability to capture co-occurrence patterns determines how much semantic information is retained in the learned representations. Finally, the Receiver restore thetrieves information based on these representations.
+
+
+One colorally of this setup is that the information about the world transmitted through the pipeline is fundamentally about coocurence of tokens in the reports, that is about the predicates and object. 
+
+If LLMs are statistical parrots, they are semantic parrots as long as we feed them the truths.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Everyday $(t)$ he produces a report that meets few requirements from his proffessor
+
+- Report must contain only truths
+- 
+
+
+
+
+
  shwo how they are connected : through Shannon channels
 
 and this is best connection humans have
 
-Our observer simply reports what he sees in timeframe t_i
+Our observer simply reports what he sees in timeframe $t$
 
 Now Shannon
 Data processing inequality.
@@ -158,7 +488,6 @@ The power of coocuence that theses models exploit
 3. reports = corpus
 
 
-4. 
 
 
 
@@ -188,7 +517,7 @@ gavagai
 
 octopus 
 1. ja nie chcę powiedzieć, że LLM sa agentami wyposażonymi w umysły, nie upieram się też, że staną się agentami, kiedy podłączymy je do świata (inteligente zachowanie wymaga prawdopodobnie większych umiejętności niż nabywanie reprezentacji  i bycie about) 
-2.  własciwie główną tezą jest tutaj aboutness: LLM są grounded (but not capable of inteligent behaviour
+2.  własciwie główną tezą jest tutaj aboutness: LLM są grounded (but not capable of inteligent behaviour)
 3.  Wracając do argumentu Emily: ośmiornica nie potrafi dać sensownej rady z dówch powódów: w ogóle nie umie dawac rad ale też nie ma żadnych semantycznych informacji o typie zagrożenia. Porównajmy to z sytuacją ludzi, których kolonia na Marsie jest zaatakowana przez Xenomorfy  z  Trytona; Nasza Ziemska baza również nie potrafiłaby im nic powiedzieć, bo nie zna xemnomorphów z Trytona (nie ma żadnych informacji semantycznych nt Trytona i Xenomorfów)
 
 
