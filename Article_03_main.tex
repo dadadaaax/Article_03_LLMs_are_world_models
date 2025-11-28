@@ -36,6 +36,576 @@
  sorting=ynt % Sort bibliography by year, name, title
 ]{biblatex}
 
+\addbibresource{biblioteka_15_11_2025.bib} % Ensure the file exists in the same directory and contains valid entries
+
+\usepackage{calc} % for \widthof (if not already)
+
+\setlength{\parskip}{0.3em} % Adjust the value as needed
+
+
+\begin{document}
+
+\title{On how word models are world models:\\ the power of co-occurrence in (all) semantics
+    
+}
+\author{% 
+ Daniel  Piecka\\
+}
+
+\date{}
+
+\maketitle
+
+\begin{abstract}
+
+This paper argues that modern (large) language models are \emph{world models par excellence} because co-occurrences in corpora encode structured observable situations. Adopting a Tarskian formal language semantic setup enriched by a Barwise-style situations concept, I show a very simple pipeline model (based on Shannon's original model) supporting my thesis, given that an observer reports to the corpus mostly the truths about the world. Thus LLMs are semantic creatures  if we feed them truths.
+
+
+\end{abstract}
+
+
+\section{Introduction}
+
+
+The Humean co-occurrence idea, which explains metaphysical relations such as causation, resemblance, and contiguity as patterns of regular co-occurrence in experience, has deep implications for our understanding of knowledge and language (Hume) since at least (Firth, Wittgenstein). In this paper I want to argue that it also, to some extent, naturalistically explains the very \emph{predication} phenomenon. As a consequence, I conclude that language models are, under a handful of naturalistic conditions, semantic world models.
+
+The idea of co-occurrence lives, so to say, on the antipodes of the formal semantics tradition (Tarski, Montague, Barwise) where the meaning of a sentence is given by the conditions under which it is true in a model. In a very mystical way, objects in the world or world structures are said to somehow satisfy formulas, and this is usually the beginning of the further construction of meaning for complex language structures. The concept of formula satisfaction introduced by Frege is the foundation of the whole formal semantics tradition; this foundation in the logicist program was not intended to be further explained (taking anti-psychologism for granted, etc.).
+
+(Tarski thought that.)
+
+It also underpins the functioning of modern large language models (LLMs) such as BERT and GPT-4, being successfully implemented earlier in word2vec pipelines (Mikolov XXX; Mikolov XXX).
+
+
+These models learn word meanings and relationships based on patterns of co-occurrence in large text corpora. When these corpora are grounded in truthful reports about the world, the co-occurrence patterns reflect genuine semantic relations.
+
+
+
+Predicate--object pairs known from classic formal semantic formulations for truth theory of given language token co-occurrences form a corpus whose distributional regularities preserve semantic relations. A “world2vec” channel analysis interprets reporting, embedding, and retrieval stages via Shannon information and the data-processing inequality.
+
+
+In this article I show that the Humean principle explains why embeddings carry information about the world when the pipeline's source is truthful reports, while noise (fiction, disinformation, negative sampling) degrades fidelity.
+
+
+
+
+
+\section{Classic structural formal semantic a la Tarski }
+1. To define the world–language relations it is enough to present the world model (a structure) à la Tarski:
+
+
+
+Let the domain $D$ be a non-empty set of $n$ objects:
+$
+D = \{ a_1, a_2, \dots, a_n \}.
+$ . Let the language contain $m$ predicate symbols:
+$
+R_1, R_2, \dots, R_m,
+$, where each predicate $R_i$ has a fixed arity $k_i \geq 1$. In any structure $\mathcal{M}$, each predicate symbol $R_i$ is interpreted
+as a $k_i$-ary relation on $D$, that is: $R_i^{\mathcal{M}} \subseteq D^{k_i}.$
+
+Individual constants $c_1, \dots, c_r$ (if present) are interpreted as
+elements of the domain: $ c_j^{\mathcal{M}} \in D. $
+
+
+\subsection{Language}
+
+The language $\mathcal{L}$ contains:
+\begin{itemize}
+    \item variables $x_1, x_2, x_3, \dots$
+    \item (optionally) individual constants $c_1, \dots, c_r$
+    \item predicate symbols $R_1, \dots, R_m$ with arities $k_i$
+    \item logical symbols $\neg, \land, \lor, \rightarrow, \forall, \exists$
+\end{itemize}
+
+
+As I am not interested in identity formulas here, I do not include identity symbols in the language.
+For brevity, I will also omit open formulas and focus on sentences, that is formulas with no free variables.
+
+
+
+If $R_i$ is a $k_i$-ary predicate symbol and $t_1, \dots, t_{k_i}$ are terms,
+then
+\[
+R_i(t_1, \dots, t_{k_i})
+\]
+is an \emph{atomic formula}. Equality between two terms $t_1$ and $t_2$,
+when included, is also an atomic formula:
+\[
+t_1 = t_2.
+\]
+
+
+\subsection{Tarski-Style Truth Definition}
+
+A structure for the language $\mathcal{L}$ is a tuple:
+\[
+\mathcal{M}
+= \langle
+D,\;
+R_1^{\mathcal{M}}, \dots, R_m^{\mathcal{M}},\;
+c_1^{\mathcal{M}}, \dots, c_r^{\mathcal{M}}
+\rangle,
+\]
+where:
+\begin{itemize}
+    \item $D$ is a non-empty domain,
+    \item each $R_i^{\mathcal{M}} \subseteq D^{k_i}$,
+    \item each constant $c_j^{\mathcal{M}}$ is an element of $D$.
+\end{itemize}
+
+A variable assignment $s$ is a function mapping variables to elements of $D$:
+\[
+s : \mathrm{Var} \to D.
+\]
+
+The denotation of a term $t$ relative to $\mathcal{M}$ and $s$ is defined by:
+\[
+\llbracket t \rrbracket^{\mathcal{M}, s} =
+\begin{cases}
+s(t) & \text{if $t$ is a variable}, \\
+c^{\mathcal{M}} & \text{if $t$ is the constant symbol $c$}.
+\end{cases}
+\]
+
+\subsection*{Atomic Formulas, no identity}
+
+\[
+\mathcal{M}, s \vDash R_i(t_1, \dots, t_{k_i})
+\quad\text{iff}\quad
+(\llbracket t_1 \rrbracket^{\mathcal{M}, s},\dots,
+ \llbracket t_{k_i} \rrbracket^{\mathcal{M}, s})
+\in R_i^{\mathcal{M}}.
+\]
+
+% If equality is included:
+% \[
+% \mathcal{M}, s \vDash (t_1 = t_2)
+% \quad\text{iff}\quad
+% \llbracket t_1 \rrbracket^{\mathcal{M}, s}
+% =
+% \llbracket t_2 \rrbracket^{\mathcal{M}, s}.
+% \]
+
+\subsection*{Boolean Connectives}
+
+\[
+\mathcal{M}, s \vDash \neg \varphi
+\quad\text{iff}\quad
+\mathcal{M}, s \not\vDash \varphi.
+\]
+
+\[
+\mathcal{M}, s \vDash (\varphi \land \psi)
+\quad\text{iff}\quad
+\mathcal{M}, s \vDash \varphi
+\text{ and }
+\mathcal{M}, s \vDash \psi.
+\]
+
+
+\subsection*{SKIPPPING Quantifiers}
+
+% For $d \in D$ we define $s[x \mapsto d]$ to be the assignment equal to $s$
+% except that it sends $x$ to $d$.
+
+% \[
+% \mathcal{M}, s \vDash \forall x\, \varphi
+% \quad\text{iff}\quad
+% \text{for all } d \in D,\;
+% \mathcal{M}, s[x \mapsto d] \vDash \varphi.
+% \]
+
+% \[
+% \mathcal{M}, s \vDash \exists x\, \varphi
+% \quad\text{iff}\quad
+% \text{there exists } d \in D
+% \text{ such that }
+% \mathcal{M}, s[x \mapsto d] \vDash \varphi.
+% \]
+
+% A sentence $\sigma$ (no free variables) is \emph{true in $\mathcal{M}$} if
+% $\mathcal{M}, s \vDash \sigma$ for every assignment $s$.
+
+
+
+
+\section{Barwise-Perry Situations}
+
+Let's expand the basic setup to situations à la Barwise.
+
+Now, think about the perceptual field of an Observer on a distant island, staying there throughout the year.
+He sees situations: apples Greenn, change colors from green to red.
+
+"At time $t$, object $a$ has property $P$"
+
+
+\[
+\begin{aligned}
+& t \models P(c_1),\quad t \models Q(c_2),\quad t \models R(c_4),\quad t \models S(c_3),\\[4pt]
+& t \not\models P(c_2),\quad t \not\models Q(c_3),\quad t \not\models R(c_1),\quad t \not\models S(c_4).
+\end{aligned}
+\]
+
+
+
+\section{The predication is co-occurrence in Humean semantics}
+
+The Humean principle governing the truth of the statement "Apple is red." 
+In Hume's philosophical framework,\textbf{ the truth of this sentence is fundamentally established by the conjunction or co-occurrence of the idea of "Red" with the complex idea of "Apple" in our experience.
+}
+
+
+This argument can be broken down using the terminology regarding impressions, ideas, and matters of fact:
+1. "Apple is red" as a Matter of Fact
+The statement "Apple is red" concerns Matters of Fact, which relate to "real existence". Knowledge of matters of fact is obtained only a posteriori (by consulting past experience), unlike necessary truths like mathematics.
+The contrary statement ("The apple is not red") is still conceivable and implies no contradiction, proving it is a matter of fact, not a relation of ideas
+
+
+ Constant Conjunction is the observed uniformity in the operations of nature, where similar objects are constantly conjoined together [8.5, 217].
+
+
+
+
+
+ \section{Representing words by their context}
+
+    Distributional semantics: A word's meaning is given by the words that frequently appear close-by
+    
+    "You shall know a word by the company it keeps" (J. R. Firth 1957: 11 XXX) 
+    This involves the idea of  CO-OCCURRENCE.
+
+    One of the most successful ideas of modern statistical NLP!
+    When a word w appears in a text, its context is the set of words that appear nearby (within a fixed-size window).
+
+    Use the many contexts of w to build up a representation of w.
+
+
+\section{Reporting}
+
+The world is a source of situations.
+At time $t$ the observer (language user) reports what he sees.
+
+For example, he sees that \textit{apple $a$ is red}, \textit{banana $b$ is yellow} and bear chases rabbit $d$.
+Imagine he is very precise and rarely makes mistakes.
+
+
+One day he thinks that he may simplify his job and simply make a list 
+of tokens: Hp for "Pigeon hatched."
+
+This simplification, however, brings the resemblance to the concept of occurrence.
+
+
+\footnote{Co-occurrence in the notation is an old practice. Consider hieroglyphs where symbols must have been close to each other to describe a situation.}
+
+
+
+\begin{table}[h]
+\centering
+\begin{tabular}{c|c|c|c|c}
+\textbf{Predicate--Object} & $c_1$ & $c_2$ & $c_3$ & $c_4$ \\
+\hline
+$P$ & is & is not  &     &     \\
+$Q$ &     & is & is not  &     \\
+$R$ & is not  &     &     & is \\
+$S$ &     &     & is & is not  \\
+\end{tabular}
+\caption{Predicate--object table at time $t$.} 
+\end{table}
+
+Another way of representing the same information about situation $t$:
+\begin{table}[h]
+\centering
+\begin{tabular}{c|c|c|c|c}
+\textbf{Predicate--Object} & $c_1$ & $c_2$ & $c_3$ & $c_4$  \\
+\hline
+$P$ & 1 & 0  &     &     \\
+$Q$ &     & 1 & 0  &     \\
+$R$ & 0  &     &     & 1 \\
+$S$ &     &     & 1 & 0  \\
+\end{tabular}
+\caption{Predicate--object co-occurrence table at time $t$ (by numbers).} 
+
+\end{table}
+
+\section{The co-occurrence interpretation}
+In this simplified model the Observer simply reports what he sees in timeframe $t$ by producing a list of tokens corresponding to properties observed to hold of objects in his perceptual field.
+Now, tokens' co-occurrence gives information about the world: it is the only source of information about the world the Receiver will have.
+
+The Observer now builds the Encoder: he invents the word2vec compressor.
+
+
+
+\section{World2vec pipeline: information semantic pipeline specification}
+
+The whole pipeline we should consider as "world-to-vec" and not merely word2vec (forgive me the pun).
+
+Let's look at the system now as an information-theoretic pipeline:
+
+Now let's see the whole semantic pipeline, grounded in the events of whole years (365 days) which makes for a Source of the pipeline. 
+
+\begin{figure}[H]
+\centering
+\small
+\begin{tikzpicture}[
+    node distance=1.0cm,
+    box/.style={rectangle, draw, minimum width=2.2cm, minimum height=0.95cm, text centered, rounded corners, align=center, inner sep=2pt},
+    arrow/.style={-{Stealth[length=2.2mm]}, thick}
+]
+\node[box] (source) {Source\\(situations)};
+\node[box, right=of source] (observer) {Observer\\(classifier)};
+\node[box, right=of observer] (reports) {Reports};
+\node[box, right=of reports] (model) {Word2vec /\\BERT};
+\node[box, right=of model] (receiver) {Receiver};
+
+\draw[arrow] (source) -- (observer);
+\draw[arrow] (observer) -- (reports);
+\draw[arrow] (reports) -- (model);
+\draw[arrow] (model) -- (receiver);
+
+\node[below=0.35cm of receiver, text width=3.1cm, align=center, font=\footnotesize] {predicate → objects\\object → predicates};
+\end{tikzpicture}
+\caption{World2vec information semantic pipeline (width constrained to text block).}
+\end{figure}
+
+
+
+
+The Source consists of 365 daily situations observed by the Observer throughout the year. Classically, each situation is a configuration of objects ($c_1, \ldots, c_4$) instantiating properties ($P, Q, R, S$) (based on Barwise theory of situations). The Observer acts as a general classifier, perceiving these situations and producing Reports—sequences of tokens encoding which predicates hold of which objects at each time $t$. These Reports form a corpus where the fundamental information coming from the world is carried by the \emph{co-occurrence patterns} of predicate-object pairs. 
+
+The Word2vec or BERT model then processes this corpus, learning vector representations that capture the statistical regularities of token co-occurrence. Crucially, because the Reports are systematically grounded in real-world situations (the Observer reports only truths), the co-occurrence patterns in the corpus reflect genuine worldly relations. Thus, the model's learned representations preserve information about the structure of the Source itself.
+
+Finally, the Receiver can query the model: given a predicate, retrieve associated objects; given an object, retrieve associated predicates. Because co-occurrence in the Reports mirrors co-occurrence in the world (objects and properties that appear together in situations appear together in Reports), the model's outputs carry semantic information about the world—not merely statistical patterns divorced from meaning.
+
+
+\section*{Example Report}
+
+Consider a single day's observation (day $t=321$). The Observer perceives the following situation and produces this report:
+
+\begin{quote}
+\texttt{Red(apple\_1),  Yellow(banana\_2), Green(banana\_2), Hopping(rabbit\_3), Runs (rabbit\_3)}
+\end{quote}
+
+In token sequence form, this becomes:
+\begin{center}
+\texttt{Red apple\_1,  Yellow banana\_2, bear Chases rabbit\_3, Runs rabbit\_3}
+\end{center}
+
+The co-occurrence structure is evident: \texttt{Red} co-occurs with \texttt{apple\_1}, while \texttt{Yellow}  co-occurs with \texttt{banana\_2} (they were growing for some time now)
+
+Over 365 such daily reports, systematic patterns emerge—e.g., \texttt{Red} frequently appears near \texttt{apple}, and \texttt{Hopping} near \texttt{rabbit}—which the model learns to represent in vector space.
+
+Finally, the Receiver can query the model: given a predicate, retrieve associated objects; given an object, retrieve associated predicates. Because co-occurrence in the Reports mirrors co-occurrence in the world (objects and properties that appear together in situations appear together in Reports), the model's outputs carry semantic information about the world—not merely statistical patterns divorced from \emph{reference}.
+
+
+\section{Real LLMs are semantic par excellence}
+
+The real applications we use are not so: the noise in the world-representing pipeline comes from at least two sources:
+ - LLMs are pre-trained not on reports of truths but on all texts available over the internet; much of it is fantasy, disinformation, etc.;
+ - negative sampling tokens in the case of the word2vec skip-gram method are not precise (random batches taken from Zipf's distribution).
+
+
+\section{World2vec semantic pipeline capacities}
+
+We can measure the capacity of each channel in the pipeline using Shannon's information theory tools (TBC). The Source's entropy quantifies the uncertainty in the situations observed over the year. In this simplest model à la Tarski discussed here, the entropy is zero if the world is deterministic and the observer is perfect.
+
+The Observer's classification accuracy affects how much of this information is preserved in the Reports. The Word2vec/BERT model's ability to capture co-occurrence patterns determines how much semantic information is retained in the learned representations. Finally, the Receiver retrieves information based on these representations.
+
+
+
+\section {Conclusions}
+
+
+The information about the world is transmitted through the above pipeline AND stored in the language model  if it is only trained on facts.
+
+
+
+If LLMs are semantic parrots as long as we feed them truths.
+
+
+It is hard to overestimate how well the computational model reflects worldly relations and truths in general.
+
+
+When stochastic parrots know truths:
+The tale will show that LLMs (and even word2vec, and prior models such as Mitchell \& Lapata) are to some extent semantic, that is grounded and, to a lesser extent, compositional.
+The crucial thing is their defining co-occurrence property: they build models of language from co-occurrence information.
+Second, it is to show how their information pipeline is grounded in human perception, which in turn is grounded in the world and the information it emits.
+
+
+
+that shows how Octopus examples and Chinese room are to some extent wrong (each in a different way TBC )
+
+
+
+octopus 
+1. ja nie chcę powiedzieć, że LLM są agentami wyposażonymi w umysły, nie upieram się też, że staną się agentami, kiedy podłączymy je do świata (inteligentne zachowanie wymaga prawdopodobnie większych umiejętności niż nabywanie reprezentacji i bycie "about") 
+
+2. właściwie główną tezą jest tutaj aboutness: LLM są grounded (but not capable of intelligent behaviour)
+
+3. Wracając do argumentu Emily: ośmiornica nie potrafi dać sensownej rady z dwóch powodów: w ogóle nie umie dawać rad ale też nie ma żadnych semantycznych informacji o typie zagrożenia. Porównajmy to z sytuacją ludzi, których kolonia na Marsie jest zaatakowana przez Xenomorphy z Trytona; Nasza Ziemska baza również nie potrafiłaby im nic powiedzieć, bo nie zna Xenomorphów z Trytona (nie ma żadnych informacji semantycznych nt. Trytona i Xenomorphów)
+
+
+
+
+While LLMs have shown impressive capabilities in producing coherent and humanlike text, these models do not truly ‘understand’ language and they do not differentiate
+between factual and nonfactual information. 
+
+LLMs will also fail in making correct inferences in intensional contexts or in contexts where syntactic patterns with high probabilities must be overruled by semantics and background knowledge. Since it is our
+firm belief that the relative success of LLMs is due to a successful bottom-up reverse
+engineering strategy, we suggest in this paper applying this method in a symbolic
+setting. The reverse-engineering method we propose allows us also to ‘discover’ the
+ontology that seems to be implicit underneath language. The reader is referred to (Saba,
+2020) for a detailed discussion on how the system described here can be used to handle
+most challenges in the semantics of natural language.
+
+
+
+    What we mean by grounding?
+
+    How can artificial representations be used in machines to have (gain) any reference, semantic value, or meaning? 
+
+
+    The artificial syntactic states of variables in classic computer programs do not have it. At the assembly/binary level, they process only meaningless states of logical gates. These states take meaning/content only when interpreted by humans.
+
+
+
+    Harnad's argument that the meanings of symbols in a formal system cannot be understood solely through their arbitrary shapes or through internal mental representations is rooted in the distinction between mere symbol manipulation and genuine understanding or meaning. Here is a more detailed elaboration of this argument:
+
+In a formal system, symbols are often defined by their shapes and syntactic rules. For example, in a programming language or a mathematical notation, the symbols themselves (like letters, numbers, or operators) do not have inherent meanings; their meanings are assigned based on conventions. This arbitrariness means that without a connection to something outside the system, the symbols remain meaningless. Harnad uses the analogy of trying to learn a language using only a dictionary in that language, which leads to a circular and ultimately uninformative process.\\
+
+While internal mental representations (the meanings we assign to symbols based on our knowledge and experiences) play a crucial role in understanding, Harnad argues that they are not sufficient for grounding meaning. If the meanings of symbols are derived solely from internal representations, they become dependent on the interpreter's subjective understanding. This leads to a situation where the symbols do not have intrinsic meaning; instead, their meanings are parasitic on the meanings that exist in the minds of individuals. This is akin to saying that the meaning of a word is only as good as the understanding of the person using it, which can vary widely.\\
+
+\textbf{The Need for External Grounding} To overcome the limitations of arbitrary shapes and internal representations, Harnad emphasizes the necessity of grounding symbols in the real world. This grounding involves connecting symbols to sensory experiences and the properties of the objects and events they represent. By doing so, symbols gain intrinsic meaning that is not merely a reflection of individual interpretations but is rooted in the actual characteristics of the world.
+
+Causal Connection: Harnad argues that for symbols to have meaning, there must be a causal connection between the symbols and the objects or events they refer to. This connection is established through nonsymbolic representations (iconic and categorical) that reflect the sensory experiences associated with those objects. This grounding allows for a more robust understanding of meaning, as it ties the symbols to the external world rather than leaving them as abstract entities.
+
+
+  
+    
+    The example below illustrates the context of the word "banking":
+    
+    "...government debt problems turning into \textbf{banking} crises as happened in 2009..." "...saying that Europe needs unified \textbf{banking} regulation to replace the hodgepodge..." "...India has just given its \textbf{banking} system a shot in the arm..."
+    
+    
+Everett on Piranha people language 
+    This simplicity extends to the overall approach of referencing individuals directly, typically without the use of pronouns.
+
+Absence of Embedding: Contrary to most known languages, Pirahã does not utilize embedding in its syntax. Sentences are constructed without nesting one clause within another, which aligns with the cultural value of expressing thoughts in a direct and straightforward manner.
+
+Immediate Experience Focus: A recurring theme in the Pirahã language is the restriction of discourse to the immediate experience of the interlocutors. This principle governs not only the lexical items available in the language (such as the absence of numbers and color terms) but also its grammatical structures (like the absence of embedding).
+
+
+
+
+\section{Notes}
+
+
+Bringing together formal semantics and co-occurrence-based language models.
+
+
+
+
+MECHANISTIC VERSION OF PREDICATION
+INPUT - CLASSIFIER - VALUE
+ruled by co-occurrence in the sense: distance [P,a] convergence in vector space 
+
+
+The idea of co-occurrence really appears in ancient ways of reporting.
+Take hieroglyphs.
+The rules of scribes' blocking symbols are governed by co-occurrence,
+with object signs and denominators attached to them (inside the block).
+The block sets the frame for co-occurrence.
+etc.
+
+The sentence in linear languages gives the minimal frame for co-occurrence.
+
+
+When stochastic parrots know truths: word2vec is grounded, LLMs even more. Words in corpora, especially sentences, are rich sources of information (n-grams even richer) if they come from models trained on truths.
+
+
+
+The Humean idea of co-occurrence (or constant conjunction) in experience is the foundation for several key metaphysical and epistemic concepts beyond merely explaining causation. For David Hume, concepts traditionally viewed as representing real, inherent forces in the world are instead dissolved into, and explained by, the experienced pattern of repetition and the subsequent internal mental habit it creates.
+The other major metaphysical concepts Hume explains almost entirely by reference to constant co-occurrence are Necessity and the related notions of Power, Force, and Energy.
+
+2025-11-24 20:59:59
+
+to express the Humean principle governing the truth of the statement "Apple is red." In Hume's philosophical framework, the truth of this sentence is fundamentally established by the conjunction or co-occurrence of the idea of "Red" with the complex idea of "Apple" in our experience.
+This argument can be broken down using the terminology regarding impressions, ideas, and matters of fact:
+1. "Apple is red" as a Matter of Fact
+The statement "Apple is red" concerns Matters of Fact, which relate to "real existence". Knowledge of matters of fact is obtained only a posteriori (by consulting past experience), unlike necessary truths like mathematics.
+The contrary statement ("The apple is not red") is still conceivable and implies no contradiction, proving it is a matter of fact, not a relation of ideas
+
+2025-11-24 21:00:03
+
+Matters of fact, by contrast, can be known only a posteriori (i.e. by consulting past experience), since they do not concern just the internal relations between our ideas, but rather how those ideas go together in the actual world (e.g. it is a matter of fact whether the idea of gold coexists ‘externally’ with the idea of a mountain, i.e. whether there is in fact a golden mountain). For this reason there is no internal contradiction in supposing any matter of fact to be otherwise—its falsehood is distinctly conceivable—and it follows that no matter of fact can be demonstrated a priori to be true. Thus no matter of fact is intuitively or demonstratively certain.
+
+2025-11-24 21:02:07
+
+Simple perceptions or impressions and ideas are such as admit of no distinction nor separation. The complex are the contrary of these, and may be distinguished into parts. Tho’ a particular colour, taste, and smell are qualities all united together in this apple,’tis easy to perceive they are not the same, but are at least distinguishable from each other. (T 1.1.1.2)
+
+2025-11-24 21:03:18
+
+Our belief in this co-occurrence is derived entirely from experience. If we have consistently observed that the sensible qualities defining the object are conjoined with the sensible quality of redness, the mind is determined by custom to expect that conjunction upon seeing the object
+
+The idea of co-occurrence as a foundational relation between ideas forming our knowledge about the world was promoted by Hume XXX. Perhaps it is not a coincidence that the same idea governs our modern large language models. 
+In this article I want to show that the idea of co-occurrence is heavily responsible for the information transmission from the world to the language users and because of that fact our large language models are not "statistical parrots" (Mitchell XXX) but full semantical systems and even compositional; however, they must deal with unavoidable noise. All these aspects may — moreover — be measured and quantified with ordinary tools of Shannon information theory.
+
+LLMs are par excellence world models.
+
+I will start from a basic setup of semantic structure (a model à la Tarski).
+Then I consider a report-producing setup (an observer and his environment).
+
+
+
+LLMs are par excellence WORLD MODELS
+
+
+
+by Humean principle of co-occurrence
+
+
+I will sketch a proof based on a semantic model of language taken from Quine and show how it gives grounding to all modern language models based on co-occurrence.
+
+
+
+\end{document}
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{stmaryrd}
+\usepackage{times} % Times New Roman for pdfLaTeX
+\usepackage{tikz}
+\usepackage{setspace}
+\linespread{1} 
+\usetikzlibrary{shapes.geometric, arrows, positioning, arrows.meta}
+% \usepackage{neuralnetwork}
+\usepackage[table]{xcolor}
+\usepackage{fontawesome}
+
+\usepackage{enumitem}
+\setlist[enumerate]{label=(\arabic*)}
+
+\usepackage[utf8]{inputenc}
+\usepackage{array}
+\usepackage{geometry}
+\geometry{margin=2.7cm}
+\usepackage{booktabs}
+\usepackage{longtable}
+ 
+ 
+\usepackage{graphicx}
+\usepackage{float}
+\usetikzlibrary{decorations.pathreplacing, positioning}
+\usetikzlibrary{calc}
+ 
+ 
+\usepackage{caption} % Required for \captionof
+\usepackage[T1]{fontenc} % Support for \k command
+\usepackage[
+ backend=biber, % Ensure biber is installed and used as the backend
+ style=apa, % APA citation style
+ sorting=ynt % Sort bibliography by year, name, title
+]{biblatex}
+
 \addbibresource{biblioteka_15_11_2025.bib} % Ensure the file 'biblioteka.bib' exists in the same directory and contains valid entries
 
 \usepackage{calc} % for \widthof (if not already)
@@ -248,7 +818,7 @@ $\mathcal{M}, s \vDash \sigma$ for every assignment $s$.
 Lets expand basic setup it to situations ala BArwise.
 
 Now, think about the perceptive field of an Observer on a distant island, staiyng there througthout the year.
-He sees situations. Apples ripe, change colors form green to red 
+He sees situations. Apples Green, change colors form green to red 
 
 "At time t, object a has property P"
 
@@ -369,15 +939,15 @@ Finally, the Receiver can query the model: given a predicate, retrieve associate
 Consider a single day's observation (day $t=137$). The Observer perceives the following situation and produces this report:
 
 \begin{quote}
-\texttt{Red(apple\_1), Ripe(apple\_1), Yellow(banana\_2), Fresh(banana\_2), Hopping(rabbit\_3), Fast(rabbit\_3)}
+\texttt{Red(apple\_1), Green(apple\_1), Yellow(banana\_2), Fresh(banana\_2), Hopping(rabbit\_3), Fast(rabbit\_3)}
 \end{quote}
 
 In token sequence form, this becomes:
 \begin{center}
-\texttt{Red apple\_1 Ripe apple\_1 Yellow banana\_2 Fresh banana\_2 Hopping rabbit\_3 Fast rabbit\_3}
+\texttt{Red apple\_1 Green apple\_1 Yellow banana\_2 Fresh banana\_2 Hopping rabbit\_3 Fast rabbit\_3}
 \end{center}
 
-The co-occurrence structure is evident: \texttt{Red} and \texttt{Ripe} both co-occur with \texttt{apple\_1}, while \texttt{Yellow} and \texttt{Fresh} co-occur with \texttt{banana\_2}. Over 365 such daily reports, systematic patterns emerge—e.g., \texttt{Red} frequently appears near \texttt{apple}, and \texttt{Hopping} near \texttt{rabbit}—which the model learns to represent in vector space.
+The co-occurrence structure is evident: \texttt{Red} and \texttt{Green} both co-occur with \texttt{apple\_1}, while \texttt{Yellow} and \texttt{Fresh} co-occur with \texttt{banana\_2}. Over 365 such daily reports, systematic patterns emerge—e.g., \texttt{Red} frequently appears near \texttt{apple}, and \texttt{Hopping} near \texttt{rabbit}—which the model learns to represent in vector space.
 
 Finally, the Receiver can query the model: given a predicate, retrieve associated objects; given an object, retrieve associated predicates. Because co-occurrence in the Reports mirrors co-occurrence in the world (objects and properties that appear together in situations appear together in Reports), the model's outputs carry semantic information about the world—not merely statistical patterns divorced from meaning.
 
@@ -526,13 +1096,38 @@ Immediate Experience Focus: A recurring theme in the Pirahã language is the res
 
 
 
+
+\section{The idea of co-occurance, by Hume XXX }
+
+
+The Humean idea of co-occurrence (\emph{constant conjunction}) in experience is the foundation for explanations of several key metaphysical and epistemic concepts beyond  causation. For David Hume, concepts traditionally viewed as representing real, inherent forces in the world are instead dissolved into, and explained by, the experienced pattern of repetition and the subsequent internal mental habit it creates. The other major metaphysical concepts Hume explains almost entirely by reference to constant co-occurrence are Necessity and the related notions of Power, Force, and Energy. (Hume XXX)
+
+
+
+
+
+
+2025-11-24 21:00:03
+
+Matters of fact, by contrast, can be known only a posteriori (i.e. by consulting past experience), since they do not concern just the internal relations between our ideas, but rather how those ideas go together in the actual world (e.g. it is a matter of fact whether the idea of gold coexists ‘externally’ with the idea of a mountain, i.e. whether there is in fact a golden mountain). For this reason there is no internal contra-diction in supposing any matter of fact to be otherwise—its falsehood is distinctly conceivable—and it follows that no matter of fact can be demonstrated a priori to be true. Thus no matter of fact is intuitively or demonstratively certain.
+
+2025-11-24 21:02:07
+
+Simple perceptions or impressions and ideas are such as admit of no distinction nor separation. The complex are the contrary of these, and may be distin-guished into parts. Tho’ a particular colour, taste, and smell are qualities all united together in this apple,’tis easy to perceive they are not the same, but are at least distinguishable from each other. (T 1.1.1.2)
+
+2025-11-24 21:03:18
+
+Our belief in this co-occurrence is derived entirely from experience. If we have consistently observed that the sensible qualities defining the object are conjoined with the sensible quality of redness, the mind is determined by custom to expect that conjunction upon seeing the object
+
+
+
+
+
+
 \section {Notes }
 
 
 Bringing togethe formal semantics and coocurence based language moodels.
-
-
-
 
 
 MEChANISTIC VERSION OF PREDICATION
@@ -553,55 +1148,11 @@ The sentence in linear languages gives the minimal frame for coocurence.
 When stochastic parrots know truths. words2vec is  grounded, LLMs even more. Words in corpuses, especially sentences, are reach sources of information (N-grams even reacher) if come from models trained on truths
 
 
-
-2025-11-24 20:58:46
-
-to express the Humean principle governing the truth of the statement "Apple is red." In Hume's philosophical framework, the truth of this sentence is fundamentally established by the conjunction or co-occurrence of the idea of "Red" with the complex idea of "Apple" in our experience.
-This argument can be broken down using the terminology regarding impressions, ideas, and matters of fact:
-1. "Apple is red" as a Matter of Fact
-The statement "Apple is red" concerns Matters of Fact, which relate to "real existence". Knowledge of matters of fact is obtained only a posteriori (by consulting past experience), unlike necessary truths like mathematics.
-The contrary statement ("The apple is not red") is still conceivable and implies no contradiction, proving it is a matter of fact, not a relation of ideas
-
-2025-11-24 20:59:59
-
-to express the Humean principle governing the truth of the statement "Apple is red." In Hume's philosophical framework, the truth of this sentence is fundamentally established by the conjunction or co-occurrence of the idea of "Red" with the complex idea of "Apple" in our experience.
-This argument can be broken down using the terminology regarding impressions, ideas, and matters of fact:
-1. "Apple is red" as a Matter of Fact
-The statement "Apple is red" concerns Matters of Fact, which relate to "real existence". Knowledge of matters of fact is obtained only a posteriori (by consulting past experience), unlike necessary truths like mathematics.
-The contrary statement ("The apple is not red") is still conceivable and implies no contradiction, proving it is a matter of fact, not a relation of ideas
-
-2025-11-24 21:00:03
-
-Matters of fact, by contrast, can be known only a posteriori (i.e. by consulting past experience), since they do not concern just the internal relations between our ideas, but rather how those ideas go together in the actual world (e.g. it is a matter of fact whether the idea of gold coexists ‘externally’ with the idea of a mountain, i.e. whether there is in fact a golden mountain). For this reason there is no internal contra-diction in supposing any matter of fact to be otherwise—its falsehood is distinctly conceivable—and it follows that no matter of fact can be demonstrated a priori to be true. Thus no matter of fact is intuitively or demonstratively certain.
-
-2025-11-24 21:02:07
-
-Simple perceptions or impressions and ideas are such as admit of no distinction nor separation. The complex are the contrary of these, and may be distin-guished into parts. Tho’ a particular colour, taste, and smell are qualities all united together in this apple,’tis easy to perceive they are not the same, but are at least distinguishable from each other. (T 1.1.1.2)
-
-2025-11-24 21:03:18
-
-Our belief in this co-occurrence is derived entirely from experience. If we have consistently observed that the sensible qualities defining the object are conjoined with the sensible quality of redness, the mind is determined by custom to expect that conjunction upon seeing the object
-
 The idea of coocurence as foundational relation between ideas forming our knowledge about the world was promoted by Hume XXX. Perhaprs it is not a coincidence that the same idea governs our modern large language models. 
+
 I this article I wanat to show that the idea of coocurence is heavily responsible for the information transmission from the world to the language users and because of that fact our large language models are not "statistical parrots" Mitchel XXX but  full semmatnical systems and even compositoanal, however they must deal with unavoidable noise/ All this aspects may - whats more - be measured and quantifiefed with ordinary tools of Shannon information theory.
 
-LLM are par exallance world models.
 
-I will start from basic setup of semantic structure (a model ala Tarski)
-Thaen i consider a Report producing setup (an observer and his environment)
-
-
-
-
-LLMs are par excellence WORLD MODELS
-
-
-
-by Humean principle of coocurence
-
-
-
-I will sketch a proof based on semantic model of language taken from Quine and show how it gives grounding to all modern language models based on coocurence.
 
 
 

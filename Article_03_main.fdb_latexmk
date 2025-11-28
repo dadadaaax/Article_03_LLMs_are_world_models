@@ -1,13 +1,13 @@
 # Fdb version 4
-["biber Article_03_main"] 0 "Article_03_main.bcf" "Article_03_main.bbl" "Article_03_main" 1764280726.94652 -1
-  "Article_03_main.bcf" 1764280726.84031 132807 4eb2df579dbdc5a032e65c0c10d07061 "pdflatex"
+["biber Article_03_main"] 0 "Article_03_main.bcf" "Article_03_main.bbl" "Article_03_main" 1764316247.28469 -1
+  "Article_03_main.bcf" 1764316247.16628 132807 4eb2df579dbdc5a032e65c0c10d07061 "pdflatex"
   "biblioteka_15_11_2025.bib" 1764022345.56635 1004207 e8c66913ee34b7045d7c62cf6de0797a ""
   (generated)
   "Article_03_main.bbl"
   "Article_03_main.blg"
   (rewritten before read)
-["pdflatex"] 1764280725.69162 "/home/danny/Dokumenty/WORKS/Article_03_LLMs_are_world_models/Article_03_main.tex" "Article_03_main.pdf" "Article_03_main" 1764280726.94693 0
-  "/home/danny/Dokumenty/WORKS/Article_03_LLMs_are_world_models/Article_03_main.tex" 1764280723.34025 28439 b1bd68b631c8360179a5a519740bf206 ""
+["pdflatex"] 1764316244.1673 "/home/danny/Dokumenty/WORKS/Article_03_LLMs_are_world_models/Article_03_main.tex" "Article_03_main.pdf" "Article_03_main" 1764316247.28542 0
+  "/home/danny/Dokumenty/WORKS/Article_03_LLMs_are_world_models/Article_03_main.tex" 1764316243.56621 55567 800fbf81f27fedbbfbda1909b245c81e ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -226,10 +226,10 @@
   "/usr/local/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1756584142 331805 59859fc6be7fc8b04aef16c62f838bde ""
   "/usr/local/texlive/2025/texmf-var/web2c/pdftex/pdflatex.fmt" 1742578503 1990952 d2f9d43820edc19f38078a8cfb41ee29 ""
   "/usr/local/texlive/2025/texmf.cnf" 1742578389 455 5b996dcaa0eb4ef14a83b026bc0a008c ""
-  "Article_03_main.aux" 1764280726.84031 1886 285d8bb4e6df4ec4fa3d61bd6dea59c8 "pdflatex"
+  "Article_03_main.aux" 1764316247.16228 2275 43a93db4e4d56299037c551768b8d026 "pdflatex"
   "Article_03_main.bbl" 1764244817.54651 466 76d65a242ec496c9b4361af646ff12cb "biber Article_03_main"
-  "Article_03_main.run.xml" 1764280726.84431 2515 9ac3396f6e9c0b97cb7a6affafb78620 "pdflatex"
-  "Article_03_main.tex" 1764280723.34025 28439 b1bd68b631c8360179a5a519740bf206 ""
+  "Article_03_main.run.xml" 1764316247.16628 2515 9ac3396f6e9c0b97cb7a6affafb78620 "pdflatex"
+  "Article_03_main.tex" 1764316243.56621 55567 800fbf81f27fedbbfbda1909b245c81e ""
   (generated)
   "Article_03_main.aux"
   "Article_03_main.bcf"
